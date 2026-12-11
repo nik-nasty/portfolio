@@ -1,0 +1,1332 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta name="robots" content="noindex, nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Content Plan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap">
+<style>
+:root{
+  --bg:#ffffff;
+  --surface:#ffffff;
+  --panel:#eef4ef;
+  --ink:#16261C;
+  --muted:#50795F;
+  --line:#dbe7dd;
+  --forest-deep:#1F3D28;
+  --honey:#C08B41;
+  --honey-light:#D6A868;
+  --shadow:0 1px 2px rgba(22,38,28,.06),0 6px 18px rgba(22,38,28,.07);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#16261C;--surface:#1F3D28;--panel:#1a3122;--ink:#eef4ef;--muted:#8fae86;
+    --line:#2f4d38;--forest-deep:#0f1c14;--honey:#D6A868;--shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#16261C;--surface:#1F3D28;--panel:#1a3122;--ink:#eef4ef;--muted:#8fae86;
+  --line:#2f4d38;--forest-deep:#0f1c14;--honey:#D6A868;--shadow:none;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:15px;line-height:1.6;padding-inline:16px;padding-block:0 64px}
+.wrap{max-width:900px;margin:0 auto}
+img{max-width:100%}
+
+.hero{position:relative;margin-inline:-16px;min-height:320px;display:flex;align-items:flex-end;overflow:hidden;background:#16261C}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 45%;max-width:none}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,38,28,.9) 0%,rgba(22,38,28,.68) 45%,rgba(22,38,28,.22) 100%),linear-gradient(0deg,rgba(22,38,28,.85) 0%,rgba(22,38,28,0) 55%)}
+.hero .inner{position:relative;z-index:1;width:100%;max-width:900px;margin:0 auto;padding:56px 16px 40px;display:grid;gap:12px;color:#fff}
+.kicker{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:#D6A868;font-weight:600}
+h1{margin:0;font-size:clamp(34px,6vw,54px);line-height:1.08;font-weight:700;max-width:14ch;text-wrap:balance}
+h1 span{color:#D6A868}
+.lede{margin:0;max-width:46ch;color:rgba(255,255,255,.86);font-size:15.5px}
+
+.strip{margin:34px 0 0;text-align:center}
+.strip img{height:64px;width:auto;max-width:100%;object-fit:contain}
+
+h2{font-size:24px;line-height:1.25;margin:0 0 6px;font-weight:700;text-wrap:balance}
+h2 .hl{color:var(--honey)}
+.sec{margin-top:48px}
+.intro{margin:0 0 18px;color:var(--muted);max-width:60ch}
+
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 0}
+.tab{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 16px;font:inherit;font-weight:600;font-size:14px;line-height:1.3;cursor:pointer;box-shadow:var(--shadow);text-align:left}
+.tab .n{color:var(--honey);margin-right:6px}
+.tab.on{background:var(--forest-deep);color:#fff;border-color:var(--forest-deep)}
+.tab.on .n{color:var(--honey-light)}
+
+.day{display:none}
+.day.on{display:block}
+.dayphoto{margin:16px 0 0;height:220px;border-radius:14px 14px 0 0;overflow:hidden;background:var(--panel)}
+.dayphoto img{width:100%;height:100%;object-fit:cover;display:block}
+.dayhead{background:var(--panel);border-radius:0 0 14px 14px;padding:18px 20px;display:grid;gap:6px;position:relative}
+.dayhead .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--honey);font-weight:600}
+.dayhead h3{margin:0;font-size:20px;line-height:1.3;font-weight:700;padding-right:130px}
+.dayhead p{margin:0;font-size:14px}
+.dayhead p .l{font-weight:600}
+.dayhead .depends{color:var(--muted)}
+.dayhead .count{font-size:12.5px;color:var(--muted);font-weight:600}
+.printbtn{position:absolute;top:18px;right:20px;border:0;background:var(--honey);color:#fff;border-radius:999px;padding:8px 14px;font:inherit;font-weight:600;font-size:12.5px;cursor:pointer;line-height:1.2}
+.printbtn:hover{filter:brightness(.95)}
+.runhead{display:none}
+
+.group{margin-top:28px}
+.group h3{font-size:17px;margin:0 0 6px;font-weight:700;display:flex;gap:10px;align-items:center}
+.group ul,.group ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.group li{padding:9px 0;border-bottom:1px solid var(--line);font-size:14.5px}
+.group ol{counter-reset:beat}
+.group ol li .tx::before{counter-increment:beat;content:counter(beat) ". ";font-weight:600;color:var(--honey)}
+.new{white-space:nowrap;color:var(--honey);font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;margin-left:6px}
+
+/* tick boxes */
+.ck label{display:flex;gap:12px;align-items:flex-start;cursor:pointer}
+.ck input{position:absolute;opacity:0;width:0;height:0;pointer-events:none}
+.ck .bx{flex:0 0 auto;width:20px;height:20px;margin-top:2px;border:1.5px solid var(--muted);border-radius:5px;background:var(--surface);position:relative;transition:background .12s,border-color .12s}
+.ck.done .bx{background:var(--forest-deep);border-color:var(--forest-deep)}
+.ck.done .bx::after{content:"";position:absolute;left:6px;top:2px;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.ck .tx{flex:1 1 auto}
+.ck.done .tx{color:var(--muted)}
+.ck label:hover .bx{border-color:var(--forest-deep)}
+/* per shot scripts */
+.ck{display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px 10px}
+.ck label{flex:1 1 auto;min-width:0}
+.scrbtn{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:3px 10px;font:inherit;font-size:11.5px;font-weight:600;letter-spacing:.04em;cursor:pointer;line-height:1.3;margin-top:2px}
+.scrbtn:hover{border-color:var(--forest-deep);color:var(--ink)}
+.ck.has-script .scrbtn{background:var(--forest-deep);border-color:var(--forest-deep);color:#fff}
+.scrview{flex:1 1 100%;display:none;margin:0 0 2px 32px;padding:8px 12px;border-left:3px solid var(--honey);background:var(--panel);border-radius:0 10px 10px 0;font-size:13.5px;line-height:1.55;color:var(--ink);white-space:pre-wrap}
+.ck.has-script .scrview{display:block}
+.scredit{flex:1 1 100%;display:none;margin:0 0 4px 32px}
+.ck.editing .scredit{display:block}
+.ck.editing .scrview{display:none}
+.scredit textarea{width:100%;min-height:96px;resize:vertical;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit;font-size:14px;line-height:1.5;padding:10px 12px;outline:none}
+.scredit textarea:focus{border-color:var(--forest-deep)}
+.scrrow{display:flex;gap:10px;align-items:center;margin-top:8px;flex-wrap:wrap}
+.scrsave{border:0;background:var(--forest-deep);color:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-weight:600;font-size:13px;cursor:pointer;line-height:1.2}
+.scrcancel{border:0;background:none;color:var(--muted);font:inherit;font-size:13px;cursor:pointer;padding:8px 4px}
+.scrst{font-size:12px;color:var(--muted)}
+.plan .sc .gl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:8px 0 4px}
+.plan .sc ul{list-style:none;margin:0;padding:0}
+.plan .sc li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45;cursor:pointer}
+.plan .sc li:hover{color:var(--honey)}
+
+/* print-only ruled notes on day sheets */
+.notes{display:none}
+
+/* the plan panel */
+:root{--panelw:clamp(340px,26vw,520px)}
+.plan{position:fixed;z-index:50;background:var(--surface);color:var(--ink);box-shadow:0 -2px 18px rgba(22,38,28,.14);display:flex;flex-direction:column;font-size:14px}
+.plan .ph{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 20px;border-bottom:1px solid var(--line);cursor:pointer;flex:0 0 auto}
+.plan .ph .k{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--honey);font-weight:600}
+.plan .ph .n{font-size:13px;color:var(--muted);font-weight:600}
+.plan .ph .chev{width:10px;height:10px;border:solid var(--muted);border-width:0 2px 2px 0;transform:rotate(-135deg);transition:transform .2s;margin-right:4px}
+.plan .pb{overflow:auto;padding:16px 20px 18px;flex:1 1 auto;display:flex;flex-direction:column;gap:22px}
+.plan .nl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:0 0 8px}
+.plan textarea{width:100%;min-height:170px;resize:vertical;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);font:inherit;font-size:14.5px;line-height:1.55;padding:12px 14px;outline:none}
+.plan textarea:focus{border-color:var(--forest-deep)}
+.plan .nrow{display:flex;align-items:center;gap:12px;margin-top:10px;flex-wrap:wrap}
+.savebtn{border:0;background:var(--forest-deep);color:#fff;border-radius:999px;padding:10px 18px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;line-height:1.2}
+.savebtn:hover{filter:brightness(1.1)}
+.savebtn:disabled{opacity:.5;cursor:default}
+.plan .nst{font-size:12px;color:var(--muted)}
+.notelist{display:grid;gap:10px;margin-top:14px}
+.note{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px;box-shadow:var(--shadow);position:relative}
+.note .nt{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--honey);font-weight:600;margin-bottom:4px;padding-right:24px}
+.note .nx{white-space:pre-wrap;font-size:14px;line-height:1.5}
+.note button{position:absolute;top:8px;right:10px;border:0;background:none;color:var(--muted);font:inherit;font-size:18px;line-height:1;cursor:pointer;padding:2px 4px}
+.note button:hover{color:var(--ink)}
+.plan .empty{color:var(--muted);font-size:13.5px;padding:4px 0}
+.plan .pg .gl{font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600;margin:8px 0 4px}
+.plan .pg ul{list-style:none;margin:0;padding:0}
+.plan .pg li{display:flex;align-items:flex-start;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);font-size:13.5px;line-height:1.45}
+.plan .pg li span{flex:1 1 auto}
+.plan .pg li button{flex:0 0 auto;border:0;background:none;color:var(--muted);font:inherit;font-size:16px;line-height:1;cursor:pointer;padding:0 2px;margin-top:1px}
+.plan .pg li button:hover{color:var(--ink)}
+.plan .pf{padding:12px 20px 14px;border-top:1px solid var(--line);flex:0 0 auto;display:grid;gap:6px}
+.sendbtn{border:0;background:var(--honey);color:#fff;border-radius:999px;padding:12px 18px;font:inherit;font-weight:600;font-size:14px;cursor:pointer;line-height:1.2;width:100%}
+.sendbtn:hover{filter:brightness(.95)}
+.sendbtn:disabled{opacity:.6;cursor:default}
+.plan .st{font-size:12px;color:var(--muted);min-height:1.2em}
+.plan .save{font-size:11.5px;color:var(--muted)}
+@media (min-width:1100px){
+  body{padding-right:calc(var(--panelw) + 32px)}
+  .plan{top:16px;right:16px;bottom:16px;width:var(--panelw);border-radius:16px;border:1px solid var(--line)}
+  .plan .ph{cursor:default}
+  .plan .ph .chev{display:none}
+}
+@media (max-width:1099px){
+  body{padding-bottom:96px}
+  .plan{left:0;right:0;bottom:0;border-radius:16px 16px 0 0;max-height:56px;transition:max-height .25s}
+  .plan.open{max-height:82vh}
+  .plan.open .ph .chev{transform:rotate(45deg)}
+  .plan:not(.open) .pb,.plan:not(.open) .pf{display:none}
+  .plan textarea{min-height:120px}
+}
+
+/* print-only plan page */
+.planprint{display:none}
+
+.theme{margin-top:36px}
+.theme .th{display:flex;align-items:center;gap:14px;margin-bottom:4px}
+.theme .th img{height:46px;width:auto;flex:0 0 auto}
+.theme .th h3{margin:0;font-size:18px;font-weight:700;line-height:1.25}
+.theme .sub{margin:0 0 10px;color:var(--muted);font-size:13.5px}
+.ideas{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.idea{padding:11px 0;border-bottom:1px solid var(--line)}
+.idea .t{font-weight:600;font-size:14.5px;display:block}
+.idea .d{font-size:13.5px;color:var(--muted);margin-top:2px;display:block}
+.idea.done .t{color:var(--muted)}
+
+.circ{display:flex;align-items:center;gap:22px;margin:40px 0 8px;padding:8px 0}
+.circ img{width:132px;height:132px;border-radius:50%;object-fit:cover;flex:0 0 auto;box-shadow:var(--shadow)}
+.circ .cap{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);font-weight:600;line-height:1.7}
+
+
+
+.vers{margin-top:40px;font-size:12px;color:var(--muted)}
+.savestate{margin-top:6px;font-size:12px;color:var(--muted)}
+
+/* ---------- PRINT ---------- */
+@media print{
+  @page{size:A4 portrait;margin:13mm 14mm 13mm}
+  :root{--bg:#fff;--surface:#fff;--panel:#fff;--ink:#16261C;--muted:#50795F;--line:#c9d6cc;--forest-deep:#1F3D28;--honey:#C08B41;--honey-light:#C08B41;--shadow:none}
+  html,body{background:#fff;color:#16261C}
+  body{padding:0 !important;font-size:11.5pt;line-height:1.45}
+  .wrap{max-width:none}
+  .hero,.strip,.tabs,.printbtn,.dayphoto,.circ,.vers,.savestate,.dayhead .count,.plan,.backbtn,.tiles,.scrbtn{display:none !important}
+  .pane:not(.on),.arch:not(.on){display:none !important}
+  .sec{margin-top:0}
+  .card,.offer,.terms span,.steps span{box-shadow:none !important;break-inside:avoid}
+  .runhead{display:flex;justify-content:space-between;align-items:baseline;font-size:9.5pt;letter-spacing:.14em;text-transform:uppercase;color:#50795F;font-weight:600;border-bottom:1px solid #1F3D28;padding-bottom:5px;margin:0 0 12px}
+  .runhead .rh{color:#C08B41}
+  .dayhead{background:#fff;border:0;border-radius:0;padding:0 0 8px;gap:3px;border-bottom:2px solid #1F3D28}
+  .dayhead .k{font-size:22pt;letter-spacing:0;text-transform:none;color:#C08B41;font-weight:700;line-height:1}
+  .dayhead h3{font-size:18pt;padding-right:0;color:#1F3D28}
+  .dayhead p{font-size:10.5pt}
+  .group{margin-top:10px;break-inside:auto}
+  .group h3{font-size:12pt;break-after:avoid;color:#1F3D28}
+  .group ul,.group ol{border-top:0}
+  .group li{padding:3px 0;font-size:10.5pt;break-inside:avoid;border-bottom:1px solid #e3ebe5}
+  .ck label{gap:9px}
+  .ck .bx{width:11px;height:11px;margin-top:4px;border:1.2px solid #16261C;border-radius:2px;background:#fff}
+  .ck.done .bx{background:#fff;border-color:#16261C}
+  .ck.done .bx::after{left:3px;top:0;width:3px;height:6px;border-color:#16261C;border-width:0 1.5px 1.5px 0}
+  .ck.done .tx,.idea.done .t{color:#16261C}
+  .scrbtn,.scredit{display:none !important}
+  .ck{display:block}
+  .scrview{display:none;margin:3px 0 2px 20px;padding:4px 10px;border-left:2px solid #C08B41;background:#fff;border-radius:0;font-size:9.5pt;line-height:1.45;color:#16261C;white-space:pre-wrap;break-inside:avoid}
+  .ck.has-script .scrview{display:block}
+  .new{font-size:8.5pt}
+  .notes{display:block;margin-top:8px;break-inside:avoid}
+  .notes .nl{font-size:9pt;letter-spacing:.16em;text-transform:uppercase;color:#50795F;font-weight:600;margin-bottom:3px}
+  .lines{display:block;height:21mm;border:1px solid #c9d6cc;border-radius:4px;background:repeating-linear-gradient(to bottom,transparent 0,transparent 7mm,#dbe7dd 7mm,#dbe7dd calc(7mm + 1px));-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .pane h2{font-size:18pt;color:#1F3D28}
+  .pane .intro{font-size:10.5pt}
+  .theme{margin-top:18px;break-inside:auto}
+  .theme .th{break-after:avoid}
+  .theme .th img{height:30px}
+  .theme .th h3{font-size:13pt;color:#1F3D28}
+  .theme .sub{font-size:10pt}
+  .idea{padding:6px 0;break-inside:avoid;border-bottom:1px solid #e3ebe5}
+  .idea .t{font-size:10.5pt}
+  .idea .d{font-size:9.5pt}
+  .planprint{display:block;break-before:page}
+  .planprint h2{font-size:18pt;color:#1F3D28}
+  .planprint .gl{font-size:9.5pt;letter-spacing:.14em;text-transform:uppercase;color:#50795F;font-weight:600;margin:12px 0 4px}
+  .planprint ul{list-style:none;margin:0;padding:0}
+  .planprint li{padding:4px 0;border-bottom:1px solid #e3ebe5;font-size:10.5pt}
+  .planprint .pn{white-space:pre-wrap;font-size:10.5pt;margin:4px 0 10px}
+  .planprint .pt{font-size:9pt;letter-spacing:.08em;text-transform:uppercase;color:#C08B41;font-weight:600;margin-top:8px}
+  .planprint .empty{font-size:10.5pt;color:#50795F}
+  a{color:inherit;text-decoration:none}
+  body.print-one .planprint{display:none !important}
+}
+
+/* ---------- Builds tab (v13) ---------- */
+.bl-legend{display:flex;flex-wrap:wrap;gap:10px 20px;margin:26px 0 12px;font-size:13.5px;color:var(--muted)}
+.bl-legend span{display:inline-flex;align-items:center;gap:6px}
+.bl-legend i{display:inline-block;width:22px;height:12px;border-radius:4px}
+.bl-legend i.due{background:var(--honey)}
+.bl-legend i.open{background:var(--forest-deep)}
+.bl-legend i.hold{background:repeating-linear-gradient(135deg,#8fae86 0 4px,#dbe7dd 4px 8px)}
+.bl-legend i.mark{width:4px;height:18px;border-radius:0;background:#fff;outline:1px solid var(--muted)}
+.bl-legend i.today{width:3px;height:18px;border-radius:0;background:#C08B41}
+.bl-status{font-size:13px;color:var(--muted);margin:10px 0 0;min-height:1.4em}
+.bl-wrap{margin-top:18px;overflow-x:auto;border:1px solid var(--line);border-radius:16px;background:var(--surface)}
+.bl-grid{min-width:900px;position:relative}
+.bl-months{display:grid;grid-template-columns:230px 1fr;border-bottom:2px solid var(--line)}
+.bl-months .lab{padding:14px 16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.bl-months .mo{position:relative;height:46px}
+.bl-months .mo > span{position:absolute;top:6px;height:18px;line-height:18px;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--forest-deep);font-weight:700;border-left:1px solid var(--line);padding-left:8px;white-space:nowrap}
+.bl-row{display:grid;grid-template-columns:230px 1fr;border-bottom:1px solid var(--line);min-height:66px}
+.bl-row:last-child{border-bottom:0}
+.bl-row .who{padding:12px 16px;font-size:15.5px;line-height:1.3;display:flex;flex-direction:column;justify-content:center;gap:2px}
+.bl-row .who .nm{font-weight:700;color:var(--ink)}
+.bl-row .who .sub{font-size:12.5px;color:var(--muted)}
+.bl-row .track{position:relative}
+.bl-row .track::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to right,transparent 0,transparent calc(var(--wk) - 1px),var(--line) calc(var(--wk) - 1px),var(--line) var(--wk));opacity:.55;pointer-events:none}
+.bl-bar{position:absolute;top:18px;height:30px;border-radius:999px;background:var(--forest-deep);color:#fff;font-size:12.5px;line-height:30px;font-weight:700;white-space:nowrap;padding:0 12px;overflow:visible;box-shadow:var(--shadow)}
+.bl-bar.due{background:var(--honey)}
+.bl-bar.hold{background:repeating-linear-gradient(135deg,#8fae86 0 4px,#dbe7dd 4px 8px);color:var(--ink)}
+.bl-bar .d{position:absolute;right:-8px;top:50%;transform:translate(100%,-50%);color:var(--ink);font-weight:700;font-size:12.5px}
+.bl-bar.due .d{color:var(--honey)}
+.bl-mk{position:absolute;top:14px;width:4px;height:38px;background:#fff;outline:1px solid var(--muted);border-radius:2px;z-index:2}
+.bl-eta{position:absolute;top:50px;width:0;height:0;border-left:9px solid transparent;border-right:9px solid transparent;border-bottom:14px solid var(--honey);transform:translateX(-9px);z-index:3}
+.bl-today{position:absolute;top:0;bottom:0;width:3px;background:#C08B41;z-index:4;opacity:.9}
+.bl-today span{position:absolute;top:18px;left:8px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:#C08B41;font-weight:700;white-space:nowrap;line-height:16px}
+.bl-months .mo .bl-today{top:0;bottom:0}
+.bl-months .mo .bl-today span{top:26px;height:16px;border:0;padding:0}
+.bl-table{margin-top:36px;width:100%;border-collapse:collapse;font-size:14.5px;table-layout:auto}
+.bl-table th{text-align:left;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:700;padding:12px 10px;border-bottom:2px solid var(--forest-deep)}
+.bl-table td{padding:16px 10px;border-bottom:1px solid var(--line);vertical-align:top;line-height:1.5}
+.bl-table td.n{font-weight:700;white-space:nowrap;font-size:15.5px}
+.bl-table td.n .wh{display:block;white-space:normal;font-weight:400;color:var(--muted);font-size:13px}
+.bl-table td.n .pl{display:block;margin-top:6px;white-space:normal}
+.bl-table td.n .nt{display:block;white-space:normal;font-weight:400;color:var(--muted);font-size:13px;max-width:250px;margin-top:6px}
+.bl-table td.n{max-width:260px}
+.bl-table td.dt{white-space:nowrap}
+.bl-table td.due{font-weight:700;color:var(--honey);white-space:nowrap;font-size:15.5px}
+.bl-table tr.ready td.due{color:var(--honey)}
+.bl-pill{display:inline-block;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.03em;background:var(--panel);color:var(--muted);white-space:nowrap}
+.bl-pill.local{background:#dbe7dd;color:var(--forest-deep)}
+.bl-pill.far{background:#eeeeee;color:#555}
+.bl-pill.hold{background:#f3e6d2;color:#7a5620}
+.bl-pill.full{background:var(--forest-deep);color:#fff}
+.bl-how{margin-top:30px;padding:18px 20px;background:var(--panel);border-radius:14px;font-size:14px}
+.bl-how p{margin:0 0 6px}
+.bl-how p:last-child{margin:0}
+@media (max-width:760px){
+  .bl-table thead{display:none}
+  .bl-table,.bl-table tbody,.bl-table tr,.bl-table td{display:block}
+  .bl-table tr{border:1px solid var(--line);border-radius:12px;margin:0 0 10px;padding:6px 10px}
+  .bl-table td{border:0;padding:3px 0}
+  .bl-table td::before{content:attr(data-l);display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+}
+@media print{
+  .bl-wrap{overflow:visible;border-color:#c9d6cc}
+  .bl-grid{min-width:0}
+  .bl-months{grid-template-columns:160px 1fr}
+  .bl-months .mo{height:34px}
+  .bl-months .mo > span{font-size:8.5pt;top:3px}
+  .bl-months .mo .bl-today span{top:17px}
+  .bl-row{grid-template-columns:160px 1fr;min-height:42px}
+  .bl-row .who{font-size:10pt;padding:5px 8px}
+  .bl-row .who .sub{font-size:8.5pt}
+  .bl-bar{top:10px;height:20px;line-height:20px;font-size:8.5pt;padding:0 8px;box-shadow:none;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bl-bar .d{font-size:8.5pt}
+  .bl-today span{font-size:8pt}
+  .bl-eta{top:32px}
+  .bl-bar.hold,.bl-legend i,.bl-pill,.bl-today,.bl-mk,.bl-eta{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  .bl-mk{top:7px;height:26px;width:3px}
+  .bl-table{font-size:9.5pt;margin-top:12px;break-before:page}
+  .bl-table th{font-size:8pt;padding:6px}
+  .bl-table td{padding:6px;line-height:1.35}
+  .bl-table td.n,.bl-table td.due{font-size:10pt}
+  .bl-table td.n .wh,.bl-table td.n .nt{font-size:8.5pt}
+  .bl-pill{font-size:8pt;padding:1px 7px}
+  .bl-status,.bl-how{display:none}
+  .bl-legend{font-size:8.5pt}
+  #day5 .dayhead p{font-size:10pt}
+}
+
+/* ---------- v15: tabs, This month, Jake's offer, Archive ---------- */
+.maintabs{position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0;margin:26px 0 0;border-bottom:1px solid var(--line)}
+.maintabs .tab{padding:11px 18px;font-size:14.5px}
+.pane{display:none}
+.pane.on{display:block}
+.pane > .sec:first-child{margin-top:34px}
+.kick{font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--honey);font-weight:600;margin:0 0 6px}
+
+.steps{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 22px;padding:0;list-style:none}
+.steps span{display:inline-flex;align-items:center;gap:8px;background:var(--panel);border-radius:999px;padding:7px 14px;font-size:13.5px;font-weight:600}
+.steps b{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--forest-deep);color:#fff;font-size:12px}
+
+.cards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr;gap:12px}
+@media (min-width:700px){.cards{grid-template-columns:1fr 1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow)}
+.card .t{font-weight:700;font-size:15.5px;display:block;line-height:1.35}
+.card .d{font-size:13.5px;color:var(--muted);margin-top:4px;display:block}
+.card.done{border-color:var(--forest-deep)}
+.card.done .t{color:var(--muted)}
+.card .who{display:inline-block;margin-top:8px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--honey);font-weight:600}
+
+.terms{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 22px}
+.terms span{background:var(--forest-deep);color:#fff;border-radius:999px;padding:8px 15px;font-size:13px;font-weight:600}
+.offers{display:grid;grid-template-columns:1fr;gap:14px}
+@media (min-width:860px){.offers{grid-template-columns:repeat(3,1fr)}}
+.offer{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:20px 20px 16px;box-shadow:var(--shadow);display:flex;flex-direction:column;gap:10px;position:relative}
+.offer.pick{border:2px solid var(--honey)}
+.offer .badge{position:absolute;top:-12px;left:18px;background:var(--honey);color:#fff;border-radius:999px;padding:4px 12px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;font-weight:700}
+.offer h3{margin:4px 0 0;font-size:19px;line-height:1.25;font-weight:700}
+.offer .what{margin:0;font-size:13.5px;color:var(--muted)}
+.offer ul.inc{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.offer ul.inc li{padding:7px 0 7px 22px;border-bottom:1px solid var(--line);font-size:13.5px;position:relative;line-height:1.45}
+.offer ul.inc li::before{content:"";position:absolute;left:2px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--sage,#8fae86)}
+.offer ul.inc li.out::before{background:transparent;border:1.5px solid var(--muted);width:7px;height:7px}
+.offer ul.inc li.out{color:var(--muted)}
+.offer .price{margin-top:auto;padding-top:6px;display:flex;justify-content:space-between;align-items:baseline;font-size:13px;color:var(--muted)}
+.offer .price b{font-size:15px;color:var(--ink)}
+.offer ul.choice{list-style:none;margin:0;padding:12px 0 0;border-top:1px solid var(--line)}
+.offer ul.choice .tx{font-weight:600;font-size:14px}
+.waiting{margin-top:22px;padding:16px 18px;background:var(--panel);border-radius:14px;font-size:14px}
+.waiting p{margin:0}
+
+.tiles{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media (min-width:700px){.tiles{grid-template-columns:repeat(3,1fr)}}
+.tile{display:flex;flex-direction:column;width:100%;text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden;box-shadow:var(--shadow);cursor:pointer;font:inherit;color:var(--ink);transition:border-color .12s,transform .12s}
+.tile:hover{border-color:var(--forest-deep);transform:translateY(-1px)}
+.tile .im{height:96px;background:var(--panel);display:grid;place-items:center;overflow:hidden}
+.tile .im img{width:100%;height:100%;object-fit:cover;display:block}
+.tile .im img.ic{width:auto;height:58px;object-fit:contain}
+.tile .tt{padding:12px 14px 2px;font-weight:700;font-size:14.5px;line-height:1.3}
+.tile .tc{padding:0 14px 13px;font-size:12px;color:var(--muted);font-weight:600}
+.tile .tk{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--honey);font-weight:600;padding:12px 14px 0}
+.tile .tk + .tt{padding-top:2px}
+.arch{display:none}
+.arch.on{display:block}
+.backbtn{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:600;font-size:13.5px;cursor:pointer;margin:0 0 6px;box-shadow:var(--shadow)}
+.backbtn:hover{border-color:var(--forest-deep)}
+.arch .theme{margin-top:14px}
+.arch .theme .th h3{font-size:22px}
+.offer ul.choice .scrbtn,.offer ul.choice .scrview,.offer ul.choice .scredit{display:none !important}
+@media (max-width:520px){.maintabs{display:flex;flex-wrap:nowrap;gap:6px}.maintabs .tab{flex:1 1 auto;padding:9px 8px;font-size:13px;text-align:center}}
+.arch > h2{margin-top:10px}
+
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6abb68b260c7466bcf675160.png" alt="Barrel Sauna UK">
+  <div class="inner">
+    <div class="kicker">Barrel Sauna UK</div>
+    <h1>Content <span>Plan</span></h1>
+    <p class="lede">What you and Jake talked about, his offer, and every other idea tucked away in the archive. Tick what you want and it lands in the panel.</p>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <div class="strip"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9c52d9e29b3baf97d3415c.png" alt="Barrel Sauna UK product range drawings"></div>
+
+  <nav class="tabs maintabs" aria-label="Content plan sections">
+    <button class="tab on" type="button" data-pane="now">This month</button>
+    <button class="tab" type="button" data-pane="offer">Jake's offer</button>
+    <button class="tab" type="button" data-pane="archive">Archive</button>
+    <button class="tab" type="button" data-pane="builds">Builds</button>
+  </nav>
+
+  <!-- THIS MONTH -->
+  <div class="pane on" id="pane-now" data-title="This month with Jake">
+    <section class="sec">
+      <div class="kick">From your call with Jake, 6 October</div>
+      <h2>This <span class="hl">month</span></h2>
+      <p class="intro">The eight things you and Jake talked about. Tick the ones you want first.</p>
+      <div class="steps"><span><b>1</b>Plan together</span><span><b>2</b>One shoot day</span><span><b>3</b>Jake edits</span><span><b>4</b>Look back, improve</span></div>
+      <ul class="cards">
+        <li class="card ck" data-id="now-design-library"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Design options library</span><span class="d">Film every design option and layout, a bit more each shoot. Feeds Design Your Sauna and the proposals.</span></span></label></li>
+        <li class="card ck" data-id="now-launch-pack"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Client launch media pack</span><span class="d">Clients pay for a shoot of their build. They get the content, we post it too. Your add on: a soft launch page with one local ad.</span></span></label></li>
+        <li class="card ck" data-id="now-journey-videos"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Customer journey videos</span><span class="d">Tim explains what happens after the order: batches, why 8 to 10 weeks, out for delivery. Fewer chasers to sales.</span></span></label></li>
+        <li class="card ck" data-id="now-crew-guide"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Filming guide for crews</span><span class="d">Jake films reference shots, then a one page checklist or short video. Crews send their shots to Nikki.</span></span></label></li>
+        <li class="card ck" data-id="now-install-montage"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Install montage with Tim's voiceover</span><span class="d">Every finished build: crew footage plus Tim recorded in his sound room. "Join us today in Surrey where we're building..."</span></span></label></li>
+        <li class="card ck" data-id="now-backlog-shoots"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Backlog shoots</span><span class="d">When Tim can't make it: past customers, a build on site or the warehouse. Or Jake catches up on editing.</span></span></label></li>
+        <li class="card ck" data-id="now-media-library"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">B-roll and stills library</span><span class="d">Every clip and high res still filed so anyone in the team can find it.</span></span></label></li>
+        <li class="card ck" data-id="now-posting"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Getting it posted</span><span class="d">Nothing finished sits unposted. Nikki schedules it now, Jake offered a content calendar.</span></span></label></li>
+      </ul>
+    </section>
+  </div>
+
+  <!-- JAKE'S OFFER -->
+  <div class="pane" id="pane-offer" data-title="Jake's offer">
+    <section class="sec">
+      <div class="kick">Ahead of Jake's deck</div>
+      <h2>Jake's <span class="hl">offer</span></h2>
+      <p class="intro">A set amount of Jake's time each month, not a fixed number of videos. He puts it where you need it that month.</p>
+      <div class="terms"><span>3 months, then review</span><span>You're a priority client</span><span>South Wales travel included</span><span>Monthly planning session</span></div>
+      <div class="offers">
+        <div class="offer">
+          <h3>Content Support</h3>
+          <p class="what">The light version.</p>
+          <ul class="inc">
+            <li>Monthly planning session</li>
+            <li>Shoot itinerary and shot list</li>
+            <li>Runs the shoot day</li>
+            <li class="out">Scripts and content ideas left to you</li>
+          </ul>
+          <div class="price"><span>Price</span><b>from deck</b></div>
+          <ul class="choice"><li class="ck" data-id="offer-support"><label><input type="checkbox"><span class="bx"></span><span class="tx">Liam's choice: Content Support</span></label></li></ul>
+        </div>
+        <div class="offer pick">
+          <span class="badge">Jake's pick</span>
+          <h3>Content Production</h3>
+          <p class="what">Everything in Support, plus:</p>
+          <ul class="inc">
+            <li>Scripts and content ideas with you</li>
+            <li>His own pro equipment, no relying on Tim's kit</li>
+            <li>B-roll library, organised for the team</li>
+            <li>High res stills</li>
+            <li>Ongoing help between shoots</li>
+          </ul>
+          <div class="price"><span>Price</span><b>from deck</b></div>
+          <ul class="choice"><li class="ck" data-id="offer-production"><label><input type="checkbox"><span class="bx"></span><span class="tx">Liam's choice: Content Production</span></label></li></ul>
+        </div>
+        <div class="offer">
+          <h3>Social Media Management</h3>
+          <p class="what">Adds running the accounts.</p>
+          <ul class="inc">
+            <li>Publishing the content</li>
+            <li>Writing captions</li>
+            <li>Reviewing how posts perform</li>
+            <li class="out">Jake doesn't push this one, you haven't asked for it</li>
+          </ul>
+          <div class="price"><span>Price</span><b>from deck</b></div>
+          <ul class="choice"><li class="ck" data-id="offer-social"><label><input type="checkbox"><span class="bx"></span><span class="tx">Liam's choice: Social Media Management</span></label></li></ul>
+        </div>
+      </div>
+      <div class="waiting"><p><b>Still to come from Jake:</b> his deck with prices, and links to his portfolio.</p></div>
+
+    <div class="circ">
+      <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9ff6c5641597c752aab2dd.jpg" alt="Turned timber coat hooks on a rail">
+      <div class="cap">Turned timber<br>coat hooks<br>Detail shot</div>
+    </div>
+    </section>
+  </div>
+
+  <!-- ARCHIVE -->
+  <div class="pane" id="pane-archive" data-title="Archive">
+    <section class="sec">
+      <div id="archive-home">
+        <div class="kick">Everything else</div>
+        <h2>The <span class="hl">archive</span></h2>
+        <p class="intro">Every other idea since June. Tap a tile to open it.</p>
+        <ul class="tiles" id="tiles">
+          <li><button class="tile" type="button" data-open="day1"><span class="im"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aa5a59b9f8b31b6abd27b54.jpg" alt=""></span><span class="tk">Filming day</span><span class="tt">The new unit</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="day2"><span class="im"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a8561324aaffc55cddd1f1c.png" alt=""></span><span class="tk">Filming day</span><span class="tt">Local installs</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="day3"><span class="im"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9e5427b81a3502a8958dbf.jpg" alt=""></span><span class="tk">Filming day</span><span class="tt">Calvin Clark, mid build</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="day4"><span class="im"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aa5a3adc9a6c7937b60d1bd.jpeg" alt=""></span><span class="tk">Filming day</span><span class="tt">Try before you buy</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="arch-launch"><span class="im"><img class="ic" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cff484614db7528b9.png" alt=""></span><span class="tt">Launch a mobile sauna business</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="arch-tim"><span class="im"><img class="ic" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cbdaa5e26a96908e5.png" alt=""></span><span class="tt">Tim on camera</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="arch-products"><span class="im"><img class="ic" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cff484614db7528b9.png" alt=""></span><span class="tt">Product hero shoots</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="arch-workshop"><span class="im"><img class="ic" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee114091fa65e6a8fa27.png" alt=""></span><span class="tt">Workshop and build process</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="arch-delivery"><span class="im"><img class="ic" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee14ff484614db752941.png" alt=""></span><span class="tt">Delivery and install</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="arch-customers"><span class="im"><img class="ic" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee11de8ed1c29f9e1345.png" alt=""></span><span class="tt">Customers and proof</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="arch-office"><span class="im"><img class="ic" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cff484614db7528ad.png" alt=""></span><span class="tt">Office and B-roll</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="arch-seasonal"><span class="im"><img class="ic" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee11ff484614db752909.png" alt=""></span><span class="tt">Seasonal and campaigns</span><span class="tc"></span></button></li>
+          <li><button class="tile" type="button" data-open="arch-explainers"><span class="im"><img class="ic" src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee1430b0f957ccb86d28.png" alt=""></span><span class="tt">Explainers</span><span class="tc"></span></button></li>
+        </ul>
+
+    <div class="circ">
+      <img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9ffd1c641597c752ab184f.jpg" alt="Stainless steel Barrel Sauna UK nameplate on a door frame">
+      <div class="cap">Built in the<br>United Kingdom<br>The nameplate detail</div>
+    </div>
+      </div>
+
+
+      <div class="arch" id="day1" data-title="Day 1: The new unit">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+      <div class="runhead"><span>Barrel Sauna UK · Content Plan</span><span class="rh">Day 1 of 4</span></div>
+      <div class="dayphoto"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aa5a59b9f8b31b6abd27b54.jpg" alt="Globe window sauna on a trailer in the workshop"></div>
+      <div class="dayhead">
+        <div class="k">Day 1</div>
+        <h3>The new unit</h3>
+        <button class="printbtn" type="button">Print this day</button>
+        <p><span class="l">Where:</span> the new workshop. Keys picked up Tuesday.</p>
+        <p><span class="l">What it's for:</span> get as much as possible into one day. Tim's short clips for the auto-send videos, walkthroughs of whatever saunas are on site, and general workshop footage.</p>
+        <div class="count" data-count-for="day1"></div>
+      </div>
+
+      <div class="group"><h3>🎥 Tim's short clips for the auto-send videos</h3><ul>
+        <li class="ck" data-id="d1-tim-call-booked"><label><input type="checkbox"><span class="bx"></span><span class="tx">Your call is booked: what the call covers and what to have ready</span></label></li>
+        <li class="ck" data-id="d1-tim-design-call"><label><input type="checkbox"><span class="bx"></span><span class="tx">Why book a design call: every build is bespoke, a call gets it right</span></label></li>
+        <li class="ck" data-id="d1-tim-thank-you-order"><label><input type="checkbox"><span class="bx"></span><span class="tx">Thank you for your order, for the page after a deposit or invoice is paid <span class="new">New</span></span></label></li>
+        <li class="ck" data-id="d1-tim-what-happens-next"><label><input type="checkbox"><span class="bx"></span><span class="tx">What happens after you order: the process, and the team stays until it's done</span></label></li>
+        <li class="ck" data-id="d1-tim-big-projects"><label><input type="checkbox"><span class="bx"></span><span class="tx">Big projects: why they start with a design stage, and how the presentations help with funding and planning</span></label></li>
+        <li class="ck" data-id="d1-tim-your-name"><label><input type="checkbox"><span class="bx"></span><span class="tx">Your name on your build: business logos and family name signs</span></label></li>
+        <li class="ck" data-id="d1-tim-happy-birthday"><label><input type="checkbox"><span class="bx"></span><span class="tx">Happy birthday from the workshop. No name, so it works for anyone</span></label></li>
+        <li class="ck" data-id="d1-tim-air-jets"><label><input type="checkbox"><span class="bx"></span><span class="tx">Air jets or massage jets? A hot tub explainer</span></label></li>
+        <li class="ck" data-id="d1-tim-deal-of-month"><label><input type="checkbox"><span class="bx"></span><span class="tx">Deal of the month hot tub walkthrough, refreshed monthly</span></label></li>
+      </ul></div>
+
+      <div class="group"><h3>🪵 Sauna walkthroughs, whatever is on site</h3><ul>
+        <li class="ck" data-id="d1-sauna-solar"><label><input type="checkbox"><span class="bx"></span><span class="tx">The solar panel system being fitted</span></label></li>
+        <li class="ck" data-id="d1-sauna-key-code"><label><input type="checkbox"><span class="bx"></span><span class="tx">The key code lock for commercial saunas <span class="new">New</span></span></label></li>
+        <li class="ck" data-id="d1-sauna-porch"><label><input type="checkbox"><span class="bx"></span><span class="tx">The porch, a whole video on its own <span class="new">New</span></span></label></li>
+        <li class="ck" data-id="d1-sauna-shingles"><label><input type="checkbox"><span class="bx"></span><span class="tx">The wooden roof shingles build <span class="new">New</span></span></label></li>
+        <li class="ck" data-id="d1-sauna-straight-edge"><label><input type="checkbox"><span class="bx"></span><span class="tx">Straight edge sauna walkaround</span></label></li>
+        <li class="ck" data-id="d1-sauna-globe-bench"><label><input type="checkbox"><span class="bx"></span><span class="tx">Globe window and floating bench with flat glass</span></label></li>
+        <li class="ck" data-id="d1-sauna-fire-pullback"><label><input type="checkbox"><span class="bx"></span><span class="tx">Fire to sauna: open on the woodburner, pull back to the whole sauna</span></label></li>
+        <li class="ck" data-id="d1-sauna-floorboards"><label><input type="checkbox"><span class="bx"></span><span class="tx">Why the floorboards move and lift out</span></label></li>
+        <li class="ck" data-id="d1-sauna-phase"><label><input type="checkbox"><span class="bx"></span><span class="tx">Single or three phase heaters</span></label></li>
+      </ul></div>
+
+      <div class="group"><h3>🛁 Products</h3><ul>
+        <li class="ck" data-id="d1-prod-dipper-day"><label><input type="checkbox"><span class="bx"></span><span class="tx">Double Dipper and ice bath content: 2 or 3 Dippers filled and steaming before they ship. Real steam, not AI</span></label></li>
+        <li class="ck" data-id="d1-prod-barrel-shower"><label><input type="checkbox"><span class="bx"></span><span class="tx">Barrel shower on its own. We have no real photo of it yet</span></label></li>
+        <li class="ck" data-id="d1-prod-wellness-group"><label><input type="checkbox"><span class="bx"></span><span class="tx">Sauna, hot tub, ice bath and wood store together. The "we do more than saunas" shot</span></label></li>
+        <li class="ck" data-id="d1-prod-showroom-shot"><label><input type="checkbox"><span class="bx"></span><span class="tx">Showroom shot: every product out on the branded mats</span></label></li>
+        <li class="ck" data-id="d1-prod-finished-builds"><label><input type="checkbox"><span class="bx"></span><span class="tx">Finished builds waiting to go out</span></label></li>
+        <li class="ck" data-id="d1-prod-vans"><label><input type="checkbox"><span class="bx"></span><span class="tx">Vans loaded and sent off. Van looking sharp, crew in branded t-shirts</span></label></li>
+      </ul></div>
+
+      <div class="group"><h3>🔨 Workshop and B-roll</h3><ul>
+        <li class="ck" data-id="d1-ws-timelapse-move"><label><input type="checkbox"><span class="bx"></span><span class="tx">Time lapse of the move in <span class="new">New</span></span></label></li>
+        <li class="ck" data-id="d1-ws-builders"><label><input type="checkbox"><span class="bx"></span><span class="tx">Jarek and the team building</span></label></li>
+        <li class="ck" data-id="d1-ws-workshop-pan"><label><input type="checkbox"><span class="bx"></span><span class="tx">Quick pan of whatever's in the workshop that day, kept fresh</span></label></li>
+        <li class="ck" data-id="d1-ws-trailers"><label><input type="checkbox"><span class="bx"></span><span class="tx">Trailers made in-house, raw steel to galvanising to testing</span></label></li>
+        <li class="ck" data-id="d1-ws-liam-desk"><label><input type="checkbox"><span class="bx"></span><span class="tx">Liam at a desk, BSUK sign behind, someone on the phone</span></label></li>
+        <li class="ck" data-id="d1-ws-design-cutaways"><label><input type="checkbox"><span class="bx"></span><span class="tx">Sketching a design by hand, a client scrolling their presentation</span></label></li>
+        <li class="ck" data-id="d1-ws-this-is-james"><label><input type="checkbox"><span class="bx"></span><span class="tx">"This is James" to camera</span></label></li>
+        <li class="ck" data-id="d1-ws-google-verify"><label><input type="checkbox"><span class="bx"></span><span class="tx">Google Business verification: sign, keys, walk round the workshop</span></label></li>
+      </ul></div>
+
+      <div class="notes"><div class="nl">Notes</div><div class="lines"></div></div>
+      </div>
+
+
+      <div class="arch" id="day2" data-title="Day 2: Local installs">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+      <div class="runhead"><span>Barrel Sauna UK · Content Plan</span><span class="rh">Day 2 of 4</span></div>
+      <div class="dayphoto"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a8561324aaffc55cddd1f1c.png" alt="Two saunas, a hot tub and an ice bath installed together"></div>
+      <div class="dayhead">
+        <div class="k">Day 2</div>
+        <h3>Local installs</h3>
+        <button class="printbtn" type="button">Print this day</button>
+        <p><span class="l">Where:</span> three customer sites within minutes of the workshop.</p>
+        <p><span class="l">What it's for:</span> real installs on real sites. Three stops is enough for one day.</p>
+        <div class="count" data-count-for="day2"></div>
+      </div>
+
+      <div class="group"><h3>😊 The three stops</h3><ul>
+        <li class="ck" data-id="d2-happy-customer-icebath"><label><input type="checkbox"><span class="bx"></span><span class="tx">The happy local customer's new ice bath, with the sauna behind it</span></label></li>
+        <li class="ck" data-id="d2-abby"><label><input type="checkbox"><span class="bx"></span><span class="tx">Abby's campsite round the corner: the hot tub and sauna, with Tim. About seven minutes away</span></label></li>
+        <li class="ck" data-id="d2-mobile-sauna-business"><label><input type="checkbox"><span class="bx"></span><span class="tx">The mobile sauna business about three minutes away</span></label></li>
+      </ul></div>
+      <div class="group"><h3>🎬 At each stop</h3><ul>
+        <li class="ck" data-id="d2-handshake"><label><input type="checkbox"><span class="bx"></span><span class="tx">Handshake and walk round testimonial with the customer</span></label></li>
+        <li class="ck" data-id="d2-tim-on-site"><label><input type="checkbox"><span class="bx"></span><span class="tx">Tim to camera on site: "we installed this here"</span></label></li>
+        <li class="ck" data-id="d2-people-using"><label><input type="checkbox"><span class="bx"></span><span class="tx">People using it: in the sauna, in the tub, relaxed and smiling</span></label></li>
+        <li class="ck" data-id="d2-stills"><label><input type="checkbox"><span class="bx"></span><span class="tx">Stills as well as video</span></label></li>
+        <li class="ck" data-id="d2-reviews"><label><input type="checkbox"><span class="bx"></span><span class="tx">Reviews and photos to take away</span></label></li>
+      </ul></div>
+
+      <div class="notes"><div class="nl">Notes</div><div class="lines"></div></div>
+      </div>
+
+
+      <div class="arch" id="day3" data-title="Day 3: Calvin Clark's campsite, mid build">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+      <div class="runhead"><span>Barrel Sauna UK · Content Plan</span><span class="rh">Day 3 of 4</span></div>
+      <div class="dayphoto"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6a9e5427b81a3502a8958dbf.jpg" alt="Barrel sauna with porch entrance in a garden"></div>
+      <div class="dayhead">
+        <div class="k">Day 3</div>
+        <h3>Calvin Clark's campsite, mid build</h3>
+        <button class="printbtn" type="button">Print this day</button>
+        <p><span class="l">Where:</span> the campsite where the decking, the tubs and the sauna are going in.</p>
+        <p><span class="l">What it's for:</span> B-roll of the build halfway through, so day 4 can cut back to "we built this". Shoot it wide and clean, no talking over it.</p>
+        <p class="depends"><span class="l">Depends on:</span> the build being underway. Liam still needs to speak to the site's electrician about the power supply.</p>
+        <div class="count" data-count-for="day3"></div>
+      </div>
+
+      <div class="group"><h3>🔨 The build</h3><ul>
+        <li class="ck" data-id="d3-decking"><label><input type="checkbox"><span class="bx"></span><span class="tx">Decking going down</span></label></li>
+        <li class="ck" data-id="d3-tubs"><label><input type="checkbox"><span class="bx"></span><span class="tx">The tubs arriving and going in</span></label></li>
+        <li class="ck" data-id="d3-sauna"><label><input type="checkbox"><span class="bx"></span><span class="tx">The sauna going in</span></label></li>
+        <li class="ck" data-id="d3-team"><label><input type="checkbox"><span class="bx"></span><span class="tx">The team at work</span></label></li>
+        <li class="ck" data-id="d3-tim-midbuild"><label><input type="checkbox"><span class="bx"></span><span class="tx">Tim to camera halfway through the build</span></label></li>
+        <li class="ck" data-id="d3-installer-shotlist"><label><input type="checkbox"><span class="bx"></span><span class="tx">Run the installer shot list: unload, taking shape, a nail going in, walk up, 360, open the door</span></label></li>
+      </ul></div>
+
+      <div class="notes"><div class="nl">Notes</div><div class="lines"></div></div>
+      </div>
+
+
+      <div class="arch" id="day4" data-title="Day 4: Try before you buy">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+      <div class="runhead"><span>Barrel Sauna UK · Content Plan</span><span class="rh">Day 4 of 4</span></div>
+      <div class="dayphoto"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6aa5a3adc9a6c7937b60d1bd.jpeg" alt="Double Dipper outdoors"></div>
+      <div class="dayhead">
+        <div class="k">Day 4</div>
+        <h3>Try before you buy</h3>
+        <button class="printbtn" type="button">Print this day</button>
+        <p><span class="l">Where:</span> the same campsite, once the glamping pod is set up. Tim stays the night.</p>
+        <p><span class="l">What it's for:</span> the one video that sends people to book a night and try everything, a short drive from the workshop. Friendly and a bit funny, one setup per beat, drone at the end.</p>
+        <p class="depends"><span class="l">Depends on:</span> the glamping pod being in, and day 3 footage in the can.</p>
+        <div class="count" data-count-for="day4"></div>
+      </div>
+
+      <div class="group"><h3>🎬 The beats, in order</h3><ol>
+        <li class="ck" data-id="d4-beat-1"><label><input type="checkbox"><span class="bx"></span><span class="tx">Tim in the glamping pod in a dressing gown and slippers: "book a night in our glamping pod and test out our products"</span></label></li>
+        <li class="ck" data-id="d4-beat-2"><label><input type="checkbox"><span class="bx"></span><span class="tx">Cut to the day 3 build footage: "we've built some nice spaces here you can stay in"</span></label></li>
+        <li class="ck" data-id="d4-beat-3"><label><input type="checkbox"><span class="bx"></span><span class="tx">Tim in the Double Dipper in a shower cap: "test out one of our Double Dippers"</span></label></li>
+        <li class="ck" data-id="d4-beat-4"><label><input type="checkbox"><span class="bx"></span><span class="tx">Tim in the sauna in a big sauna cap, putting water on the stones: "test out one of our saunas"</span></label></li>
+        <li class="ck" data-id="d4-beat-5"><label><input type="checkbox"><span class="bx"></span><span class="tx">"Book a night stay in the link below. It includes access to all of our facilities so you can fully try before you buy, and it's a short drive to our workshop"</span></label></li>
+        <li class="ck" data-id="d4-beat-6"><label><input type="checkbox"><span class="bx"></span><span class="tx">Workshop B-roll, people working. Can come from day 1</span></label></li>
+        <li class="ck" data-id="d4-beat-7"><label><input type="checkbox"><span class="bx"></span><span class="tx">Drone pulls up over the Welsh countryside, fades, the Barrel Sauna UK logo over it</span></label></li>
+      </ol></div>
+
+      <div class="notes"><div class="nl">Notes</div><div class="lines"></div></div>
+      </div>
+
+
+      <div class="arch" id="arch-launch" data-title="Launch a mobile sauna business">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+    <h2>Launch a <span class="hl">mobile sauna business</span></h2>
+    <p class="intro">Build a mobile sauna launch as if Liam were a customer who'd just bought one, so the team can sell the whole setup: content launch, website, backend systems, all linked. Where and when to film it is not decided.</p>
+    <div class="group"><h3>🎥 What it needs</h3><ul>
+      <li class="ck" data-id="launch-landing-video"><label><input type="checkbox"><span class="bx"></span><span class="tx">Tim's landing page video: starting a mobile sauna business has roadblocks. Planning, website, content. It stops people going for a dream lifestyle. We can take care of all of it. Click below to see an example</span></label></li>
+      <li class="ck" data-id="launch-brand"><label><input type="checkbox"><span class="bx"></span><span class="tx">A made-up brand name and logo</span></label></li>
+      <li class="ck" data-id="launch-12-posts"><label><input type="checkbox"><span class="bx"></span><span class="tx">12 launch posts, a full Instagram grid in threes. Roughly half video, half HD stills</span></label></li>
+      <li class="ck" data-id="launch-stills"><label><input type="checkbox"><span class="bx"></span><span class="tx">The stills can be freeze frames from Tim's cameras</span></label></li>
+      <li class="ck" data-id="launch-example-posts"><label><input type="checkbox"><span class="bx"></span><span class="tx">Example posts: "we're launching at so-and-so", "view our sauna here", people using it</span></label></li>
+      <li class="ck" data-id="launch-starter-pack"><label><input type="checkbox"><span class="bx"></span><span class="tx">A starter pack: here's your kit, now go make a business</span></label></li>
+      <li class="ck" data-id="launch-double-use"><label><input type="checkbox"><span class="bx"></span><span class="tx">The same footage doubles as BSUK posts: people smiling and relaxing in a sauna works on our own feed too</span></label></li>
+    </ul></div>
+      </div>
+
+
+      <div class="arch" id="arch-tim" data-title="Tim on camera">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+    <div class="theme">
+      <div class="th"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cbdaa5e26a96908e5.png" alt=""><h3>Tim on camera</h3></div>
+      <p class="sub">Scripted pieces to camera. Tim needs notice, so batch these into one session with a full script.</p>
+      <ul class="ideas">
+        <li class="idea ck" data-id="x-woodburners"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Woodburners are lovely</span><span class="d">Tim sitting by the hot tub talking about how natural and therapeutic woodburners are. Two older versions exist in the archive. For the heater section of the closer's guide.</span></span></label></li>
+        <li class="idea ck" data-id="x-voiceovers"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Tim voiceovers from his sound room</span><span class="d">Tim offered to record voiceovers over B-roll at home, to patch anything missed on a shoot day. For any edit that needs narration.</span></span></label></li>
+      </ul>
+    </div>
+      </div>
+
+
+      <div class="arch" id="arch-products" data-title="Product hero shoots">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+    <div class="theme">
+      <div class="th"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cff484614db7528b9.png" alt=""><h3>Product hero shoots</h3></div>
+      <p class="sub">Real footage of each product so we stop leaning on AI images and other makers' photos.</p>
+      <ul class="ideas">
+        <li class="idea ck" data-id="x-hot-tub-day"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Hot tub content day</span><span class="d">Stefano's square tub, the big square one, several Double Dippers, and one in use at a new location. For the hot tub page and hot tub ads.</span></span></label></li>
+        <li class="idea ck" data-id="x-grill-cabin"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Grill cabin walkthrough</span><span class="d">Liam talking through the grill cabin: grill, fire pit, bar or massage use, fully bespoke. Most grill cabin photos we hold aren't ours. For the new grill cabin page.</span></span></label></li>
+        <li class="idea ck" data-id="x-replace-photos"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Replace AI and borrowed photos</span><span class="d">Real photos for hot tubs, glamping pods, the grill cabin, the Book a call page and the shepherd's hut interiors, which look dated. For the website and partner estimate pages.</span></span></label></li>
+        <li class="idea ck" data-id="x-shepherds-hut"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">First shepherd's hut build</span><span class="d">Chris Hollis's hut is our first showcase one and was priced partly so we could film it. Document it start to finish. For the shepherd's hut page and socials.</span></span></label></li>
+        <li class="idea ck" data-id="x-mobile-dual-icebath"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Mobile sauna with hot tub and dual ice bath</span><span class="d">The pinned Instagram video drew lots of interest. More of this setup. For the mobile sauna page and the "totally bespoke" line.</span></span></label></li>
+        <li class="idea ck" data-id="x-solar-mobile"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Solar on a mobile sauna</span><span class="d">Tim on fitting solar, cut to Jarek fitting a panel in the workshop. An Instagram clip exists. For the mobile sauna page.</span></span></label></li>
+        <li class="idea ck" data-id="x-glamping-walkthrough"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Glamping pod walkthrough</span><span class="d">Liam walking out of a glamping pod, talking it through. The expo version is pinned on Instagram. For glamping enquiries and the pod page.</span></span></label></li>
+      </ul>
+    </div>
+      </div>
+
+
+      <div class="arch" id="arch-workshop" data-title="Workshop and build process">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+    <div class="theme">
+      <div class="th"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee114091fa65e6a8fa27.png" alt=""><h3>Workshop and build process</h3></div>
+      <p class="sub">Proof that it's all made by hand in Wales.</p>
+      <ul class="ideas">
+        <li class="idea ck" data-id="x-last-hour"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">The last hour of a build</span><span class="d">Jarek tells us when a build is about an hour from finished so we can go up and film it. For socials and build updates.</span></span></label></li>
+        <li class="idea ck" data-id="x-dismantling"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">On-site dismantling</span><span class="d">From Nikki's list. Not discussed on a recorded call, so the brief needs Liam's detail.</span></span></label></li>
+        <li class="idea ck" data-id="x-ai-camera"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">The AI camera <span class="new">New</span></span><span class="d">The clip-on camera in the cupboard records a full day and edits it itself. It may already hold the grill cabin being built from the ground up. Hand it to Jake, or mount it in the workshop for a full mobile sauna build time lapse.</span></span></label></li>
+      </ul>
+    </div>
+      </div>
+
+
+      <div class="arch" id="arch-delivery" data-title="Delivery and install">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+    <div class="theme">
+      <div class="th"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee14ff484614db752941.png" alt=""><h3>Delivery and install</h3></div>
+      <p class="sub">About 16 installs were in the pipeline on 2 September. Each one is content if we know about it in time.</p>
+      <ul class="ideas">
+        <li class="idea ck" data-id="x-high-end-install"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">High end wellness space install</span><span class="d">The upcoming order with a barrel shower, hot tub, ice bath and saunas as one space, about four hours away. Either Jake travels, or a local videographer films and Jake edits. For hero content and commercial pitches.</span></span></label></li>
+        <li class="idea ck" data-id="x-pickups"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Customer pickups and handovers</span><span class="d">Mobile sauna collections keep happening at the workshop without anyone filming. For socials and testimonials.</span></span></label></li>
+        <li class="idea ck" data-id="x-delivery-montage"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Delivery montage of the wider range</span><span class="d">A hot tub on a trailer, a glamping pod and hot tub being loaded, the pod and grill cabin being built. For the more products landing page.</span></span></label></li>
+        <li class="idea ck" data-id="x-built-for-you"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Built for you or built on site</span><span class="d">Liam saying we can bring it fully built on a trailer or build it on site. For the estimate page delivery section.</span></span></label></li>
+        <li class="idea ck" data-id="x-farm-delivery"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Hot tub and half moon sauna to a local farm</span><span class="d">Delivery footage of both going to a local farm. For the "what we've been up to" email.</span></span></label></li>
+        <li class="idea ck" data-id="x-london-garden"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">London narrow garden</span><span class="d">Carried through a narrow house into a long garden, decking cut round a tree stump, Double Dipper beside the sauna. Proof for difficult access and decking.</span></span></label></li>
+      </ul>
+    </div>
+      </div>
+
+
+      <div class="arch" id="arch-customers" data-title="Customers and proof">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+    <div class="theme">
+      <div class="th"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee11de8ed1c29f9e1345.png" alt=""><h3>Customers and proof</h3></div>
+      <p class="sub">Real people with real builds. Mobile sauna businesses are the biggest untapped pile.</p>
+      <ul class="ideas">
+        <li class="idea ck" data-id="x-dimitri"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Dimitri and Solace Heat</span><span class="d">Call Dimitri (mobile sauna and ice bath) for his socials and a review. Add the Solace Heat video to the mobile sauna page.</span></span></label></li>
+        <li class="idea ck" data-id="x-escape-devon"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Escape to the Sauna, Devon</span><span class="d">On his second and third units and posting good content. Point prospects to his Instagram. For mobile sauna leads.</span></span></label></li>
+        <li class="idea ck" data-id="x-nomad"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Nomad Sauna stories</span><span class="d">He posts high quality videos to his stories, not his feed. Save them as they go up. For socials and detail shots.</span></span></label></li>
+        <li class="idea ck" data-id="x-globe-camping"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Camping out under the globe</span><span class="d">A retired grandad's grandchildren camp on a mattress in his globe window sauna under the LEDs. A story worth telling. For socials and the globe window.</span></span></label></li>
+        <li class="idea ck" data-id="x-big-names"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Big name builds</span><span class="d">The castle sauna in Scotland, Flynn Holiday Park in Dublin, the client featured on the BBC. Track their Instagram and use snapshots. For proposals and commercial pitches.</span></span></label></li>
+        <li class="idea ck" data-id="x-reviews-photos"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Reviews and photos from every customer</span><span class="d">Installer gets a bonus for a review on site, review link on the handover sheet, automated ask after the QC form, and a photo request about six months in. For Google reviews and user photos.</span></span></label></li>
+      </ul>
+    </div>
+      </div>
+
+
+      <div class="arch" id="arch-office" data-title="Office and B-roll">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+    <div class="theme">
+      <div class="th"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee0cff484614db7528ad.png" alt=""><h3>Office and B-roll</h3></div>
+      <p class="sub">Cutaways to lay under Tim's talking pieces.</p>
+      <ul class="ideas">
+        <li class="idea ck" data-id="x-liam-face"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Liam's face on camera</span><span class="d">A bad review called James "the man who hides his face". Founder led content answers it. For socials and the about page.</span></span></label></li>
+      </ul>
+    </div>
+      </div>
+
+
+      <div class="arch" id="arch-seasonal" data-title="Seasonal and campaigns">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+    <div class="theme">
+      <div class="th"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee11ff484614db752909.png" alt=""><h3>Seasonal and campaigns</h3></div>
+      <p class="sub">Christmas has been missed before because content was left too late. It needs shooting now.</p>
+      <ul class="ideas">
+        <li class="idea ck" data-id="x-christmas-grill"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Christmas and autumn grill cabin</span><span class="d">The grill cabin now has a beer tap. Angles: a garden bar, a beer garden add-on, a Christmas grotto for pubs. For Christmas socials and ads.</span></span></label></li>
+        <li class="idea ck" data-id="x-cold-snap"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">The October cold snap</span><span class="d">Leads come back to order when it turns cold. Have autumn content ready before then. For autumn ads and emails.</span></span></label></li>
+        <li class="idea ck" data-id="x-expo-ads"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Expo stand and nearby ads</span><span class="d">Film the stand at Farm Business Innovation and run ads within about a mile saying "we're here". Same trick at expos we don't attend.</span></span></label></li>
+        <li class="idea ck" data-id="x-hot-cold-day"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Hot and cold day</span><span class="d">Commercial Double Dipper owners can run a weekly hot and cold day, which gives them and us something fresh to post. For the commercial pitch and socials.</span></span></label></li>
+        <li class="idea ck" data-id="x-square-ads"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Square sauna ads</span><span class="d">A competitor's square sauna ad was good. Run our own from the sister site.</span></span></label></li>
+        <li class="idea ck" data-id="x-monthly-email"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">What we've been up to this month</span><span class="d">Revive Millie's monthly email (it had a high open rate) with recent installs and video.</span></span></label></li>
+      </ul>
+    </div>
+      </div>
+
+
+      <div class="arch" id="arch-explainers" data-title="Explainers">
+        <button class="backbtn" type="button">&larr; All ideas</button>
+    <div class="theme">
+      <div class="th"><img src="https://assets.cdn.filesafe.space/J378Bt0d7JvG2rXks3zo/media/6ab0ee1430b0f957ccb86d28.png" alt=""><h3>Explainers</h3></div>
+      <p class="sub">Answers to questions customers keep asking.</p>
+      <ul class="ideas">
+        <li class="idea ck" data-id="x-anyone-can-move"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Anyone can move it</span><span class="d">Liam pushing a two tonne mobile sauna by hand. For towing nerves on mobile sauna calls.</span></span></label></li>
+        <li class="idea ck" data-id="x-two-person-price"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">How much is a 2 person sauna? <span class="new">New</span></span><span class="d">Tim starts at the compact entry level sauna and works up, with B-roll of other saunas as he talks. Compact seats two side by side, a 2.4m is a comfortable two with a straight bench each side so both can lie down, and 2.4m of sauna with a changing room and porch pushes 4m in total. The answer depends on width, layout, heater position, back and front windows, lighting and solar, because nothing is mass produced. Close on booking a design consultation, as the build often ends up different to what was clicked on Design Your Sauna.</span></span></label></li>
+        <li class="idea ck" data-id="x-finishes"><label><input type="checkbox"><span class="bx"></span><span class="tx"><span class="t">Stain, oil or paint <span class="new">New</span></span><span class="d">Dark stain, light stain or paraffin oil. Paraffin oil brings out the natural texture of the wood without a varnished look. We don't paint because it can flake and covers the texture, and dark stain protects the wood better. B-roll of someone in a t-shirt staining a sauna in the background while Tim talks.</span></span></label></li>
+      </ul>
+    </div>
+      </div>
+
+    </section>
+  </div>
+
+  <!-- BUILDS -->
+  <div class="pane" id="pane-builds">
+    <section class="sec">
+      <div id="day5" data-title="Builds: who should be ready when">
+
+      <div class="runhead"><span>Barrel Sauna UK · Content Plan</span><span class="rh">Builds</span></div>
+      <div class="dayhead">
+        <div class="k">Builds</div>
+        <h3>Who should be ready when</h3>
+        <button class="printbtn" type="button">Print this page</button>
+        <p><span class="l">The 10 week model:</span> every paid deposit is plotted from the day it landed to ten weeks later, when the build should be ready. Week 6 is the production update call, week 9 the pre install check.</p>
+        <p><span class="l">What it's for:</span> see at a glance which installs are coming up, so filming is planned before the build leaves the workshop, and the review ask goes out once it is in.</p>
+        <p class="depends"><span class="l">Where the rows come from:</span> the builds tab of the BSUK content plan sheet. The Deposit Paid workflow adds a row the moment a deposit lands. Marta can type a real ETA into the sheet and it shows here as a honey marker.</p>
+        <div class="bl-status" id="bl-status"></div>
+      </div>
+
+      <div class="bl-legend">
+        <span><i class="open"></i> on the 10 week clock</span>
+        <span><i class="due"></i> week 10 has passed, should be ready</span>
+        <span><i class="hold"></i> on hold (grant or invoice)</span>
+        <span><i class="mark"></i> week 6 and week 9 touchpoints</span>
+        <span><i class="today"></i> today</span>
+        <span>&#9650; Marta's ETA</span>
+      </div>
+
+      <div class="bl-wrap"><div class="bl-grid" id="bl-grid"></div></div>
+
+      <table class="bl-table" id="bl-table">
+        <thead><tr><th>Customer</th><th>Build</th><th>Deposit</th><th>Week 6 and 9</th><th>Week 10 due</th><th>Marta's ETA</th></tr></thead>
+        <tbody></tbody>
+      </table>
+
+      <div class="bl-how">
+        <p>Local means under an hour from Caerphilly, an easy content day for Jake and Tim. Far means over two hours, so brief a local videographer or ask the customer for footage.</p>
+        <p>Rows with no build recorded need their spec written into GHL. The sheet is the record: anything typed there wins over what is baked into this page.</p>
+      </div>
+      </div>
+    </section>
+  </div>
+
+
+  <section class="planprint" id="planprint">
+    <h2>Your <span class="hl">plan</span></h2>
+    <div id="planprint-body"></div>
+  </section>
+
+  <p class="vers">Content plan v15, 7 October 2026. This month and Jake's offer from Liam's 6 October call with Jake. The archive holds every idea from 61 calls (12 June to 21 September), the 28 September additions and the four filming days.</p>
+
+</main>
+
+
+<aside class="plan" id="plan">
+  <div class="ph" id="plan-toggle">
+    <div><div class="k">Your plan</div><div class="n" id="plan-count">Nothing ticked yet</div></div>
+    <div class="chev"></div>
+  </div>
+  <div class="pb">
+    <div>
+      <div class="nl">Notes</div>
+      <textarea id="plan-notes" placeholder="Type a note, then press Save note. One note per point, as many as you like."></textarea>
+      <div class="nrow"><button class="savebtn" type="button" id="plan-save">Save note</button><span class="nst" id="plan-nst"></span></div>
+      <div class="notelist" id="plan-notelist"></div>
+    </div>
+    <div>
+      <div class="nl">Scripts</div>
+      <div id="plan-scripts" class="sc"></div>
+    </div>
+    <div>
+      <div class="nl">In the plan</div>
+      <div id="plan-list"></div>
+    </div>
+  </div>
+  <div class="pf">
+    <button class="sendbtn" type="button" id="plan-send">Email to Nikki</button>
+    <div class="st" id="plan-status"></div>
+    <div class="save" id="savestate"></div>
+  </div>
+</aside>
+
+<script>
+(function(){
+  /* Paste the Google Apps Script web app URL between the speech marks to share ticks and notes across devices. Leave empty to save on this device only. */
+  var SHEET_URL = "https://script.google.com/macros/s/AKfycbzrcP-9iZ6570sK6sXnc6xHwi1i6MuUDUe4GzZbC4huiDt00NiRx2BaTgH_cy6jaCPr/exec";
+  var NOTIFY_EMAIL = "njfeldmann44@gmail.com";
+
+  var KEY_T = 'bsuk-content-plan-ticks';
+  var KEY_N = 'bsuk-content-plan-notes';
+  var KEY_D = 'bsuk-content-plan-draft';
+  var ticks = {}, notes = {};
+  try { ticks = JSON.parse(localStorage.getItem(KEY_T) || '{}') || {}; } catch (e) { ticks = {}; }
+  try { notes = JSON.parse(localStorage.getItem(KEY_N) || '{}') || {}; } catch (e) { notes = {}; }
+
+  /* main tabs and the archive */
+  var tabs = document.querySelectorAll('.tab[data-pane]');
+  var panes = document.querySelectorAll('.pane');
+  var archs = document.querySelectorAll('.arch');
+  var home = document.getElementById('archive-home');
+  var bar = document.querySelector('.maintabs');
+  function toTop(){
+    var y = bar.getBoundingClientRect().top + window.pageYOffset - 4;
+    if (window.pageYOffset > y) window.scrollTo(0, y);
+  }
+  function showPane(id){
+    tabs.forEach(function(x){ x.classList.toggle('on', x.getAttribute('data-pane') === id); });
+    panes.forEach(function(p){ p.classList.toggle('on', p.id === 'pane-' + id); });
+  }
+  function openArch(id){
+    showPane('archive');
+    archs.forEach(function(a){ a.classList.toggle('on', a.id === id); });
+    home.style.display = id ? 'none' : '';
+  }
+  function reveal(el){
+    var a = el.closest('.arch');
+    if (a) { openArch(a.id); return; }
+    var p = el.closest('.pane');
+    if (p) showPane(p.id.replace('pane-', ''));
+  }
+  tabs.forEach(function(b){ b.addEventListener('click', function(){
+    var id = b.getAttribute('data-pane');
+    if (id === 'archive') openArch(''); else showPane(id);
+    toTop();
+  }); });
+  document.querySelectorAll('.tile[data-open]').forEach(function(t){
+    t.addEventListener('click', function(){ openArch(t.getAttribute('data-open')); toTop(); });
+  });
+  document.querySelectorAll('.backbtn').forEach(function(b){
+    b.addEventListener('click', function(){ openArch(''); toTop(); });
+  });
+  (function(){
+    var h = (location.hash || '').replace('#', '');
+    if (!h) return;
+    if (document.getElementById('pane-' + h)) { if (h === 'archive') openArch(''); else showPane(h); }
+    else if (document.getElementById(h) && document.getElementById(h).classList.contains('arch')) openArch(h);
+  })();
+
+  /* print what is on screen */
+  document.querySelectorAll('.printbtn').forEach(function(b){
+    b.addEventListener('click', function(){
+      document.body.classList.add('print-one');
+      window.print();
+    });
+  });
+
+  window.addEventListener('afterprint', function(){ document.body.classList.remove('print-one'); });
+  if (window.matchMedia) {
+    window.matchMedia('print').addEventListener('change', function(m){ if (!m.matches) { document.body.classList.remove('print-one'); } });
+  }
+
+  /* storage */
+  function saveLocal(){
+    try { localStorage.setItem(KEY_T, JSON.stringify(ticks)); } catch (e) {}
+    try { localStorage.setItem(KEY_N, JSON.stringify(notes)); } catch (e) {}
+  }
+  function post(payload){
+    if (!SHEET_URL) return Promise.resolve(false);
+    return fetch(SHEET_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain' }, body: JSON.stringify(payload) })
+      .then(function(){ return true; }).catch(function(){ return false; });
+  }
+
+  /* where an item lives, for grouping */
+  function groupOf(li){
+    var box = li.closest('[data-title]');
+    if (box) return box.getAttribute('data-title');
+    var sec = li.closest('section');
+    if (sec) { var h = sec.querySelector('h2'); return h ? h.textContent.replace(/\s+/g,' ').trim() : 'Other'; }
+    return 'Other';
+  }
+  function labelOf(li){
+    var el = li.querySelector('.t') || li.querySelector('.tx');
+    var clone = el.cloneNode(true);
+    clone.querySelectorAll('.new').forEach(function(n){ n.remove(); });
+    return clone.textContent.replace(/\s+/g,' ').trim();
+  }
+  function esc(s){ return String(s).replace(/[&<>"]/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]; }); }
+
+  /* ticks */
+  function collect(){
+    var groups = [], map = {};
+    document.querySelectorAll('.ck.done').forEach(function(li){
+      var g = groupOf(li);
+      if (!map[g]) { map[g] = { name: g, items: [] }; groups.push(map[g]); }
+      map[g].items.push({ id: li.getAttribute('data-id'), label: labelOf(li) });
+    });
+    return groups;
+  }
+  function noteList(){
+    return Object.keys(notes).filter(function(k){ return k.indexOf('script-') !== 0 && notes[k] && String(notes[k]).trim(); })
+      .sort().map(function(k){ return { id: k, text: String(notes[k]), time: noteTime(k) }; });
+  }
+  function noteTime(id){
+    var m = /^note-(\d+)$/.exec(id);
+    if (!m) return '';
+    var d = new Date(Number(m[1]));
+    if (isNaN(d.getTime())) return '';
+    return d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' }) + ', ' + d.toLocaleTimeString('en-GB', { hour: '2-digit', minute: '2-digit' });
+  }
+  function renderNotes(){
+    var list = noteList();
+    var el = document.getElementById('plan-notelist');
+    el.innerHTML = list.length ? list.map(function(n){
+      return '<div class="note"><div class="nt">' + (n.time ? esc(n.time) : 'Saved note') + '</div><div class="nx">' + esc(n.text) + '</div><button type="button" data-delnote="' + esc(n.id) + '" title="Remove">\u00d7</button></div>';
+    }).join('') : '';
+  }
+  function renderPlan(){
+    var groups = collect();
+    var total = groups.reduce(function(n,g){ return n + g.items.length; }, 0);
+    var nl = noteList();
+    document.getElementById('plan-count').textContent = (total ? total + ' ticked' : 'Nothing ticked yet') + (nl.length ? ' \u00b7 ' + nl.length + (nl.length === 1 ? ' note' : ' notes') : '');
+    var list = document.getElementById('plan-list');
+    if (!total) {
+      list.innerHTML = '<div class="empty">Tick anything on the page and it lands here.</div>';
+    } else {
+      list.innerHTML = groups.map(function(g){
+        return '<div class="pg"><div class="gl">' + esc(g.name) + '</div><ul>' + g.items.map(function(it){
+          return '<li><span>' + esc(it.label) + '</span><button type="button" data-untick="' + esc(it.id) + '" title="Remove">\u00d7</button></li>';
+        }).join('') + '</ul></div>';
+      }).join('');
+    }
+    renderNotes();
+    renderScripts();
+    /* print page */
+    var pp = document.getElementById('planprint-body');
+    pp.innerHTML = '<div class="gl">Notes</div>' + (nl.length ? nl.map(function(n){ return '<div class="pt">' + esc(n.time || 'Saved note') + '</div><div class="pn">' + esc(n.text) + '</div>'; }).join('') : '<div class="empty">None yet.</div>')
+      + (total ? groups.map(function(g){
+      return '<div class="gl">' + esc(g.name) + '</div><ul>' + g.items.map(function(it){ return '<li>' + esc(it.label) + '</li>'; }).join('') + '</ul>';
+    }).join('') : '<div class="gl">In the plan</div><div class="empty">Nothing ticked yet.</div>');
+    document.querySelectorAll('.count').forEach(function(c){
+      var day = document.getElementById(c.getAttribute('data-count-for'));
+      if (!day) return;
+      c.textContent = day.querySelectorAll('.ck.done').length + ' of ' + day.querySelectorAll('.ck').length + ' shots ticked';
+    });
+    document.querySelectorAll('.tile[data-open]').forEach(function(t){
+      var b = document.getElementById(t.getAttribute('data-open'));
+      var tc = t.querySelector('.tc');
+      if (!b || !tc) return;
+      var all = b.querySelectorAll('.ck').length, on = b.querySelectorAll('.ck.done').length;
+      tc.textContent = on ? on + ' of ' + all + ' ticked' : all + (all === 1 ? ' idea' : ' ideas');
+    });
+  }
+  function applyTicks(){
+    document.querySelectorAll('.ck').forEach(function(li){
+      var on = !!ticks[li.getAttribute('data-id')];
+      li.classList.toggle('done', on);
+      var inp = li.querySelector('input');
+      if (inp) inp.checked = on;
+    });
+    renderPlan();
+  }
+  function setTick(id, on){
+    if (on) { ticks[id] = 1; } else { delete ticks[id]; }
+    saveLocal();
+    applyTicks();
+    post({ type: 'tick', id: id, checked: on ? 1 : 0 });
+  }
+  document.querySelectorAll('.ck input').forEach(function(inp){
+    inp.addEventListener('change', function(){ setTick(inp.closest('.ck').getAttribute('data-id'), inp.checked); });
+  });
+  document.getElementById('plan-list').addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-untick]');
+    if (b) setTick(b.getAttribute('data-untick'), false);
+  });
+
+  /* per shot scripts */
+  function scriptOf(id){ var v = notes['script-' + id]; return v ? String(v) : ''; }
+  function scriptList(){
+    var out = [];
+    document.querySelectorAll('.ck').forEach(function(li){
+      var id = li.getAttribute('data-id'); var t = scriptOf(id);
+      if (t.trim()) out.push({ id: id, group: groupOf(li), label: labelOf(li), text: t });
+    });
+    return out;
+  }
+  document.querySelectorAll('.ck').forEach(function(li){
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'scrbtn'; b.textContent = 'Script';
+    var v = document.createElement('div'); v.className = 'scrview';
+    var e = document.createElement('div'); e.className = 'scredit';
+    e.innerHTML = '<textarea placeholder="The final script or note for this shot"></textarea><div class="scrrow"><button type="button" class="scrsave">Save</button><button type="button" class="scrcancel">Cancel</button><span class="scrst"></span></div>';
+    li.appendChild(b); li.appendChild(v); li.appendChild(e);
+    var ta2 = e.querySelector('textarea'), st2 = e.querySelector('.scrst');
+    b.addEventListener('click', function(){ ta2.value = scriptOf(li.getAttribute('data-id')); li.classList.add('editing'); ta2.focus(); });
+    e.querySelector('.scrcancel').addEventListener('click', function(){ li.classList.remove('editing'); });
+    e.querySelector('.scrsave').addEventListener('click', function(){
+      var id = li.getAttribute('data-id'); var text = ta2.value.trim();
+      if (text) { notes['script-' + id] = text; } else { delete notes['script-' + id]; }
+      saveLocal(); li.classList.remove('editing'); applyScripts(); renderPlan();
+      st2.textContent = 'Saving';
+      post({ type: 'note', id: 'script-' + id, text: text }).then(function(ok){ st2.textContent = ok ? 'Saved' : 'Saved on this device'; });
+    });
+  });
+  function applyScripts(){
+    document.querySelectorAll('.ck').forEach(function(li){
+      var t = scriptOf(li.getAttribute('data-id'));
+      li.classList.toggle('has-script', !!t.trim());
+      li.querySelector('.scrview').textContent = t;
+      li.querySelector('.scrbtn').textContent = t.trim() ? 'Edit script' : 'Script';
+    });
+  }
+  function renderScripts(){
+    var list = scriptList();
+    var el = document.getElementById('plan-scripts');
+    if (!list.length) { el.innerHTML = '<div class="empty">No scripts yet. Press Script on any shot to add one.</div>'; return; }
+    var groups = [], map = {};
+    list.forEach(function(sc){ if (!map[sc.group]) { map[sc.group] = { name: sc.group, items: [] }; groups.push(map[sc.group]); } map[sc.group].items.push(sc); });
+    el.innerHTML = groups.map(function(g){
+      return '<div class="pg"><div class="gl">' + esc(g.name) + '</div><ul>' + g.items.map(function(sc){ return '<li data-jump="' + esc(sc.id) + '">' + esc(sc.label) + '</li>'; }).join('') + '</ul></div>';
+    }).join('');
+  }
+  document.getElementById('plan-scripts').addEventListener('click', function(ev){
+    var li = ev.target.closest('li[data-jump]'); if (!li) return;
+    var target = document.querySelector('.ck[data-id="' + li.getAttribute('data-jump') + '"]'); if (!target) return;
+    reveal(target);
+    if (window.matchMedia && !window.matchMedia('(min-width:1100px)').matches) plan.classList.remove('open');
+    target.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+
+  /* notes */
+  var ta = document.getElementById('plan-notes');
+  var status = document.getElementById('plan-status');
+  var nst = document.getElementById('plan-nst');
+  var saveBtn = document.getElementById('plan-save');
+  try { ta.value = localStorage.getItem(KEY_D) || ''; } catch (e) {}
+  ta.addEventListener('input', function(){ try { localStorage.setItem(KEY_D, ta.value); } catch (e) {} nst.textContent = ''; });
+  function applyNotes(){ renderNotes(); applyScripts(); renderPlan(); }
+  saveBtn.addEventListener('click', function(){
+    var text = ta.value.trim();
+    if (!text) { nst.textContent = 'Type something first'; return; }
+    var id = 'note-' + Date.now();
+    notes[id] = text;
+    saveLocal();
+    ta.value = '';
+    try { localStorage.removeItem(KEY_D); } catch (e) {}
+    renderPlan();
+    nst.textContent = 'Saving';
+    post({ type: 'note', id: id, text: text }).then(function(ok){ nst.textContent = ok ? 'Saved' : 'Saved on this device'; });
+  });
+  document.getElementById('plan-notelist').addEventListener('click', function(ev){
+    var b = ev.target.closest('button[data-delnote]');
+    if (!b) return;
+    var id = b.getAttribute('data-delnote');
+    delete notes[id];
+    saveLocal();
+    renderPlan();
+    post({ type: 'note', id: id, text: '' });
+  });
+
+  /* panel open/close on phones */
+  var plan = document.getElementById('plan');
+  document.getElementById('plan-toggle').addEventListener('click', function(){
+    if (window.matchMedia && window.matchMedia('(min-width:1100px)').matches) return;
+    plan.classList.toggle('open');
+  });
+
+  /* email */
+  var sendBtn = document.getElementById('plan-send');
+  sendBtn.addEventListener('click', function(){
+    var groups = collect();
+    var lines = [];
+    groups.forEach(function(g){ g.items.forEach(function(it){ lines.push(g.name + ': ' + it.label); }); });
+    var nl = noteList();
+    var text = nl.map(function(n){ return (n.time ? n.time + '\n' : '') + n.text; }).join('\n\n');
+    if (!lines.length && !text && !scriptList().length) { status.textContent = 'Nothing to send yet'; return; }
+    if (SHEET_URL) {
+      sendBtn.disabled = true;
+      status.textContent = 'Sending';
+      post({ type: 'send', id: 'plan', title: 'Content plan', notes: text, ticked: lines, open: [], to: NOTIFY_EMAIL, noteList: nl.map(function(n){ return { time: n.time, text: n.text }; }), groups: groups.map(function(g){ return { name: g.name, items: g.items.map(function(it){ return { label: it.label, script: scriptOf(it.id) }; }) }; }), scripts: scriptList().map(function(sc){ return { group: sc.group, label: sc.label, text: sc.text }; }) })
+        .then(function(ok){ sendBtn.disabled = false; status.textContent = ok ? 'Sent to Nikki' : 'Could not send. Try again in a moment'; });
+    } else {
+      var scl = scriptList();
+      var body = 'Content plan\n\nNotes:\n' + (text || '(none)') + '\n\nIn the plan (' + lines.length + '):\n' + (lines.length ? '- ' + lines.join('\n- ') : '(none)') + '\n\nScripts (' + scl.length + '):\n' + (scl.length ? scl.map(function(sc){ return sc.group + ': ' + sc.label + '\n' + sc.text; }).join('\n\n') : '(none)');
+      window.location.href = 'mailto:' + NOTIFY_EMAIL + '?subject=' + encodeURIComponent('BSUK content plan') + '&body=' + encodeURIComponent(body);
+      status.textContent = 'Opened in your email app';
+    }
+  });
+
+  /* load from the shared sheet */
+  function loadRemote(){
+    var st = document.getElementById('savestate');
+    if (!SHEET_URL) { st.textContent = 'Saving on this device only until the shared sheet is linked.'; return; }
+    fetch(SHEET_URL + '?t=' + Date.now(), { method: 'GET' })
+      .then(function(r){ return r.json(); })
+      .then(function(data){
+        data = data || {};
+        var t = data.ticks || {}, n = data.notes || {};
+        ticks = {}; Object.keys(t).forEach(function(k){ if (t[k]) ticks[k] = 1; });
+        notes = {}; Object.keys(n).forEach(function(k){ if (n[k]) notes[k] = String(n[k]); });
+        saveLocal(); applyTicks(); applyNotes();
+        st.textContent = 'Shared. Anyone with the link sees the same plan.';
+        buildsFromRemote(data);
+      })
+      .catch(function(){ st.textContent = 'Could not reach the shared sheet just now. Showing what is saved on this device.'; renderBuilds(BUILDS_SEED, 'Could not reach the sheet. Showing the rows built into this page.'); });
+  }
+
+
+  /* ---------- Builds tab (v13) ---------- */
+  /* Built in rows: the 17 deposits paid up to 2 October 2026. The sheet is the record; these are the fallback and the seed. */
+  var BUILDS_SEED = [
+    { key: 'jvYksiWM2xlScnvOFUJg', name: 'John Williams', where: 'Pitchside Sauna', product: 'Not recorded in GHL', deposit_date: '2026-06-30', actual_eta: '', status: 'deposit paid', distance: 'unknown', note: 'Date from the deposit email, paid before the payment link existed', deal_id: 'jvYksiWM2xlScnvOFUJg', contact_id: 'k5R7OiWUyCosO2el5jrJ' },
+    { key: 'VKpYygCzR0OTrecDW01u', name: 'Tanya Aplin', where: '', product: '2.5m barrel sauna, porch, half glass, electric wifi heater, build on site', deposit_date: '2026-07-01', actual_eta: 'Mid to end October (Marta, 24 Sep)', status: 'deposit paid', distance: 'unknown', note: 'Base ready by about 3 Oct', deal_id: 'VKpYygCzR0OTrecDW01u', contact_id: 'TldeLOrH7qSv4Aw6g55p' },
+    { key: '1Ix2WJeKIeW7pWFu7plV', name: 'Fairview Apiary (Rod)', where: '', product: 'Not recorded in GHL', deposit_date: '2026-08-03', actual_eta: '', status: 'paid in full', distance: 'unknown', note: 'Full balance by bank transfer 3 Aug, deposit date before that not recorded', deal_id: '1Ix2WJeKIeW7pWFu7plV', contact_id: 'nYKipjdDFFGBhU4nYXM7' },
+    { key: 'jzaPj77DXEMEyF7esmQt', name: 'Stefano Capaldo', where: 'Lochgoilhead, Scotland', product: 'Sauna with custom window layout plus 8 seater square hot tub', deposit_date: '2026-08-03', actual_eta: '', status: 'deposit paid', distance: 'far', note: '', deal_id: 'jzaPj77DXEMEyF7esmQt', contact_id: '27wwOIHi2eBSNqU6FvMz' },
+    { key: 'zWp8NybXHhnyeYrYPCp2', name: 'Neil Savage (Breeze Gym)', where: 'Folkestone', product: 'Not recorded in GHL', deposit_date: '2026-08-18', actual_eta: '', status: 'deposit paid', distance: 'far', note: 'Content missed, named on the 29 Sep call', deal_id: 'zWp8NybXHhnyeYrYPCp2', contact_id: 'ByvUxdR18vS8n6e5qzfh' },
+    { key: 'aSrLZujHcJb209qmMCy0', name: 'Joe Lewis (Reload Recovery)', where: 'Ammanford', product: 'Not recorded in GHL', deposit_date: '2026-08-24', actual_eta: '', status: 'deposit paid', distance: 'mid', note: '', deal_id: 'aSrLZujHcJb209qmMCy0', contact_id: 'bETYDtRVfm63cz7bW2QG' },
+    { key: 'WnEhPoo4WAT2MHBvSQF4', name: 'Mark Appleton', where: 'Princes Risborough', product: '2m compact barrel sauna, 1.8m plus porch, 9kW Harvia heater', deposit_date: '2026-08-24', actual_eta: '', status: 'deposit paid', distance: 'far', note: '', deal_id: 'WnEhPoo4WAT2MHBvSQF4', contact_id: 'amYNq4gz8G8pGK1XoyXH' },
+    { key: 'g0wzWJuixPp0WpIKbRmo', name: 'Peter Ward', where: 'Camberley', product: '3m barrel sauna, porch, blackout globe, electric wifi heater, decking base', deposit_date: '2026-08-25', actual_eta: 'October, on site build', status: 'deposit paid', distance: 'far', note: 'Wants proper notice of the date', deal_id: 'g0wzWJuixPp0WpIKbRmo', contact_id: 'Qy3D4Gu6amHWhkZsoAXZ' },
+    { key: 'qVXhaKbuuorfI7bAJAPz', name: 'Nikki Burnett', where: 'Ynysddu', product: '4m x 2.3m barrel sauna with changing room and wood burner, plus 6 person ice bath', deposit_date: '2026-08-27', actual_eta: '', status: 'deposit paid', distance: 'local', note: 'Sauna and ice bath in one garden', deal_id: 'qVXhaKbuuorfI7bAJAPz', contact_id: 'CF7190OHUJsaWQPHm9jT' },
+    { key: 'a4TxzaiJVOvb9vW9b2We', name: 'Carla McHugh', where: 'Llanidloes', product: 'Not recorded in GHL', deposit_date: '2026-08-31', actual_eta: '', status: 'deposit paid', distance: 'mid', note: '', deal_id: 'a4TxzaiJVOvb9vW9b2We', contact_id: 'ZBxuTMMnAJjHbruITxag' },
+    { key: 'nFInhIn69Vy6056eTkAu', name: 'Patrick Coyle', where: 'Cardiff', product: 'Two person barrel sauna and outdoor shower on a 3m x 3m plinth', deposit_date: '2026-09-09', actual_eta: '', status: 'paid in full', distance: 'local', note: 'Ready at his end, 30 Sep', deal_id: 'nFInhIn69Vy6056eTkAu', contact_id: 'Gv9B1TgerHEiBw8Wknwy' },
+    { key: 'OOHJdw7o492Yyfsqz9Qs', name: 'Cwmdu Campsite (Sarah Farr, Calvin Clark)', where: 'Crickhowell', product: '4m mobile barrel sauna on a trailer plus two commercial ice baths', deposit_date: '2026-09-16', actual_eta: '', status: 'awaiting grant', distance: 'local', note: 'Grant decision early October, invoice unpaid', deal_id: 'OOHJdw7o492Yyfsqz9Qs', contact_id: 'pLCTIyQE9SsSkYe4GcXw' },
+    { key: 'kmpkX9nn3Lqr8m8f6lDn', name: 'James McCarthy', where: 'Bartley, New Forest', product: '3.4m x 2.3m sauna with 1m changing room', deposit_date: '2026-09-17', actual_eta: '', status: 'deposit paid', distance: 'far', note: '', deal_id: 'kmpkX9nn3Lqr8m8f6lDn', contact_id: 'g46WL3KgIijoFXeuHpHa' },
+    { key: 'HCmnW1MIhKyTLZl911NJ', name: 'Verity Johnson', where: 'Brockenhurst', product: 'Not recorded in GHL', deposit_date: '2026-09-18', actual_eta: '', status: 'deposit paid', distance: 'far', note: '', deal_id: 'HCmnW1MIhKyTLZl911NJ', contact_id: 'oUlaxQ5L8Q7poRZVuRYO' },
+    { key: 'mwTrpXxtL5VracKVMWXq', name: 'Eleanor Matthews', where: 'Woodstock, Oxfordshire', product: 'Compact barrel sauna 1.8m x 2m, on site build, ice bath discussed', deposit_date: '2026-09-23', actual_eta: '', status: 'deposit paid', distance: 'far', note: 'Video review owed', deal_id: 'mwTrpXxtL5VracKVMWXq', contact_id: 'kPXojAbWmAJHBP3c8WAB' },
+    { key: 'F6RisnNpYYma9SAbXYai', name: 'Paul Averley', where: 'Newcastle upon Tyne', product: '2.7m barrel sauna, wood burning, tint globe, flush full glass', deposit_date: '2026-09-25', actual_eta: '', status: 'deposit paid', distance: 'far', note: '', deal_id: 'F6RisnNpYYma9SAbXYai', contact_id: 'e3eBiic1e2VP7814sNEr' },
+    { key: 'jkic6D40Dkn359bEMj4L', name: 'Christopher Longcroft', where: 'Danehill, Sussex', product: '3.2m x 2.3m barrel sauna, porch, Harvia Cilindro wifi heater', deposit_date: '2026-09-30', actual_eta: '', status: 'deposit paid', distance: 'far', note: '', deal_id: 'jkic6D40Dkn359bEMj4L', contact_id: 'AguDiMkkOPQWLnSY9j5b' }
+  ];
+  var DAY_MS = 86400000;
+  function isoToDate(s){ var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(s || '')); return m ? new Date(Date.UTC(+m[1], +m[2] - 1, +m[3])) : null; }
+  function addDays(d, n){ return new Date(d.getTime() + n * DAY_MS); }
+  function fmtShort(d){ return d ? d.toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' }) : ''; }
+  function fmtLong(d){ return d ? d.toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' }) : ''; }
+  function todayUTC(){ var n = new Date(); return new Date(Date.UTC(n.getFullYear(), n.getMonth(), n.getDate())); }
+  function normBuild(b){
+    var dep = isoToDate(b.deposit_date);
+    var o = {};
+    Object.keys(b).forEach(function(k){ o[k] = b[k] == null ? '' : String(b[k]); });
+    o.dep = dep;
+    o.w6 = dep ? addDays(dep, 42) : null;
+    o.w9 = dep ? addDays(dep, 63) : null;
+    o.w10 = dep ? addDays(dep, 70) : null;
+    o.etaDate = isoToDate(o.actual_eta);
+    var st = (o.status || '').toLowerCase();
+    o.hold = /grant|hold|unpaid|invoice/.test(st);
+    o.full = /full/.test(st);
+    return o;
+  }
+  function renderBuilds(rows, sourceText){
+    var grid = document.getElementById('bl-grid');
+    var tbody = document.querySelector('#bl-table tbody');
+    var st = document.getElementById('bl-status');
+    if (!grid || !tbody) return;
+    var list = rows.map(normBuild).filter(function(r){ return r.dep; }).sort(function(a,b){ return a.dep - b.dep; });
+    if (!list.length) { grid.innerHTML = ''; tbody.innerHTML = '<tr><td colspan="6">No builds yet.</td></tr>'; if (st) st.textContent = sourceText || ''; return; }
+    var today = todayUTC();
+    /* range: Monday of the first deposit week to the Sunday after the last week 10, at least to the end of this year */
+    var first = list[0].dep; var dow = (first.getUTCDay() + 6) % 7; var start = addDays(first, -dow);
+    var last = list.reduce(function(m, r){ var e = r.etaDate && r.etaDate > r.w10 ? r.etaDate : r.w10; return e > m ? e : m; }, list[0].w10);
+    var yearEnd = new Date(Date.UTC(today.getUTCFullYear(), 11, 31));
+    if (yearEnd > last) last = yearEnd;
+    if (today > last) last = today;
+    last = addDays(last, 14);
+    var span = last - start;
+    function pct(d){ return Math.max(0, Math.min(100, (d - start) / span * 100)); }
+    var weeks = Math.round(span / (7 * DAY_MS));
+    var wk = (100 / weeks) + '%';
+    /* months */
+    var months = '';
+    var m = new Date(Date.UTC(start.getUTCFullYear(), start.getUTCMonth(), 1));
+    while (m <= last) {
+      if (m >= start) months += '<span style="left:' + pct(m).toFixed(2) + '%">' + m.toLocaleDateString('en-GB', { month: 'short', timeZone: 'UTC' }) + (m.getUTCMonth() === 0 ? ' ' + m.getUTCFullYear() : '') + '</span>';
+      m = new Date(Date.UTC(m.getUTCFullYear(), m.getUTCMonth() + 1, 1));
+    }
+    var todayLeft = pct(today).toFixed(2) + '%';
+    var h = '<div class="bl-months"><div class="lab">' + list.length + (list.length === 1 ? ' build' : ' builds') + '</div><div class="mo">' + months + '<div class="bl-today" style="left:' + todayLeft + '"><span>today ' + esc(fmtShort(today)) + '</span></div></div></div>';
+    list.forEach(function(r){
+      var due = r.w10 <= today && !r.hold;
+      var cls = 'bl-bar' + (r.hold ? ' hold' : due ? ' due' : '');
+      var l = pct(r.dep), w = pct(r.w10) - l;
+      var label = r.hold ? 'on hold' : due ? 'should be ready' : 'week 10: ' + fmtShort(r.w10);
+      h += '<div class="bl-row"><div class="who"><span class="nm">' + esc(r.name) + '</span>' + (r.where ? '<span class="sub">' + esc(r.where) + '</span>' : '') + '</div><div class="track" style="--wk:' + wk + '">';
+      h += '<div class="' + cls + '" style="left:' + l.toFixed(2) + '%;width:' + Math.max(w, 2).toFixed(2) + '%" title="Deposit ' + esc(fmtLong(r.dep)) + ', week 10 ' + esc(fmtLong(r.w10)) + '">' + (w > 12 ? esc(fmtShort(r.dep)) : '') + '<span class="d">' + esc(label) + '</span></div>';
+      h += '<div class="bl-mk" style="left:' + pct(r.w6).toFixed(2) + '%" title="Week 6 production update ' + esc(fmtLong(r.w6)) + '"></div>';
+      h += '<div class="bl-mk" style="left:' + pct(r.w9).toFixed(2) + '%" title="Week 9 pre install check ' + esc(fmtLong(r.w9)) + '"></div>';
+      if (r.etaDate) h += '<div class="bl-eta" style="left:' + pct(r.etaDate).toFixed(2) + '%" title="ETA ' + esc(fmtLong(r.etaDate)) + '"></div>';
+      h += '<div class="bl-today" style="left:' + todayLeft + '"></div>';
+      h += '</div></div>';
+    });
+    grid.innerHTML = h;
+    tbody.innerHTML = list.map(function(r){
+      var due = r.w10 <= today && !r.hold;
+      var dist = r.distance && r.distance !== 'unknown' ? '<span class="bl-pill ' + (r.distance === 'local' ? 'local' : r.distance === 'far' ? 'far' : '') + '">' + esc(r.distance) + '</span>' : '';
+      var stat = '<span class="bl-pill ' + (r.hold ? 'hold' : r.full ? 'full' : '') + '">' + esc(r.status || 'deposit paid') + '</span>';
+      return '<tr class="' + (due ? 'ready' : 'row') + '"><td class="n" data-l="Customer">' + esc(r.name) + (r.where ? '<span class="wh">' + esc(r.where) + '</span>' : '') + '<span class="pl">' + stat + (dist ? ' ' + dist : '') + '</span>' + (r.note ? '<span class="nt">' + esc(r.note) + '</span>' : '') + '</td>'
+        + '<td data-l="Build">' + esc(r.product) + '</td>'
+        + '<td class="dt" data-l="Deposit">' + esc(fmtLong(r.dep)) + '</td>'
+        + '<td class="dt" data-l="Week 6 and 9">' + esc(fmtShort(r.w6)) + '<br>' + esc(fmtShort(r.w9)) + '</td>'
+        + '<td class="' + (due ? 'due' : 'dt') + '" data-l="Week 10 due">' + esc(fmtShort(r.w10)) + (due ? '<br><span style="font-size:11px">passed</span>' : '') + '</td>'
+        + '<td data-l="Marta\'s ETA">' + esc(r.etaDate ? fmtLong(r.etaDate) : r.actual_eta) + '</td></tr>';
+    }).join('');
+    if (st) st.textContent = sourceText || '';
+  }
+  /* Push any built in row the sheet does not have yet. The script upserts by key, so this never duplicates. */
+  function seedBuilds(remote){
+    var have = {};
+    (remote || []).forEach(function(r){ have[String(r.key || '')] = 1; });
+    var missing = BUILDS_SEED.filter(function(s){ return !have[s.key]; });
+    missing.forEach(function(s){ var p = {}; Object.keys(s).forEach(function(k){ p[k] = s[k]; }); p.type = 'build'; p.source = 'page seed'; post(p); });
+    return missing;
+  }
+  function buildsFromRemote(data){
+    if (!data || !Array.isArray(data.builds)) {
+      renderBuilds(BUILDS_SEED, 'Showing the rows built into this page. The sheet script needs v6 before the builds tab can read from the sheet.');
+      return;
+    }
+    var missing = seedBuilds(data.builds);
+    var rows = data.builds.concat(missing);
+    var txt = data.builds.length ? 'Live from the sheet, ' + data.builds.length + (data.builds.length === 1 ? ' build.' : ' builds.') : 'Sheet connected. ';
+    if (missing.length) txt += ' Adding ' + missing.length + ' built in ' + (missing.length === 1 ? 'row' : 'rows') + ' to the sheet now, refresh in a minute to see them from the sheet.';
+    renderBuilds(rows, txt);
+  }
+  renderBuilds(BUILDS_SEED, 'Loading from the sheet.');
+
+  applyTicks();
+  applyNotes();
+  loadRemote();
+})();
+</script>
+</body>
+</html>
