@@ -6,30 +6,37 @@
 <title>BSUK dash 01 banner</title>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#f3f8f3;--ink2:rgba(238,245,238,.74);--ink3:rgba(238,245,238,.5);--lime:#aee35f;--limed:#173404;--glass:rgba(255,255,255,.12);--gline:rgba(255,255,255,.3);--rad:22px}
+:root{--ink:#f3f8f3;--ink2:rgba(238,245,238,.85);--ink3:rgba(238,245,238,.7);--lime:#aee35f;--limed:#173404;--gline:rgba(255,255,255,.3);--rad:22px}
 *{box-sizing:border-box}
-html,body{margin:0;height:100%;background:transparent;font-family:Poppins,Arial,sans-serif;color:var(--ink)}
-.glass{width:100%;min-height:100%;background:var(--glass);backdrop-filter:blur(20px) saturate(1.3);-webkit-backdrop-filter:blur(20px) saturate(1.3);border:1px solid var(--gline);border-radius:var(--rad);box-shadow:0 10px 34px rgba(0,0,0,.28)}
-.banner{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:20px 26px;background-image:linear-gradient(90deg,rgba(20,38,28,.5),rgba(20,38,28,.1))}
-.kick{font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--ink2)}
-h1{font-size:clamp(22px,4vw,34px);font-weight:600;margin:4px 0 0}
+html,body{margin:0;background:transparent;font-family:Poppins,Arial,sans-serif;color:var(--ink)}
+/* Image and text share one grid cell, so the banner is as tall as the photo at its real shape. Never cropped. */
+.banner{display:grid;width:100%;border:1px solid var(--gline);border-radius:var(--rad);overflow:hidden;box-shadow:0 10px 34px rgba(0,0,0,.28)}
+.banner img,.over{grid-area:1/1}
+.banner img{display:block;width:100%;height:auto}
+.over{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 24px;padding:clamp(14px,3vw,28px) clamp(16px,3.5vw,32px);
+background:linear-gradient(90deg,rgba(14,28,20,.72),rgba(14,28,20,.28))}
+.kick{font-size:clamp(10px,1.2vw,12px);font-weight:600;letter-spacing:.18em;color:var(--ink2)}
+h1{font-size:clamp(22px,4vw,40px);font-weight:600;margin:4px 0 0;text-shadow:0 2px 12px rgba(0,0,0,.35)}
 h1 b{color:var(--lime);font-weight:700}
 .clockbox{text-align:right}
-.k{font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--ink3)}
-.t{font-size:clamp(20px,3vw,26px);font-weight:600}
-.pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(174,227,95,.9);color:var(--limed);margin-left:6px;vertical-align:middle}
+.k{font-size:clamp(10px,1.2vw,12px);font-weight:600;letter-spacing:.14em;color:var(--ink3)}
+.t{font-size:clamp(20px,3vw,30px);font-weight:600;text-shadow:0 2px 12px rgba(0,0,0,.35)}
+.pill{display:inline-block;font-size:10px;font-weight:700;padding:2px 9px;border-radius:999px;background:rgba(174,227,95,.9);color:var(--limed);margin-left:6px;vertical-align:middle;text-shadow:none}
 .pill.closed{background:rgba(255,255,255,.25);color:var(--ink)}
 </style>
 </head>
 <body>
-<div class="glass banner">
-  <div>
-    <div class="kick" id="bdate">FRIDAY, 11 DECEMBER 2026</div>
-    <h1 id="bgreet">Morning, <b>team</b></h1>
-  </div>
-  <div class="clockbox">
-    <div class="k">WORKSHOP</div>
-    <div class="t"><span id="bclock">08:00</span><span class="pill" id="bstatus">open</span></div>
+<div class="banner">
+  <img src="https://files.leadconnectorhq.com/file/6af9afbba30b968e3f9a9325/screenshot-2026-11-10-120159.png" alt="Barrel Sauna UK banner">
+  <div class="over">
+    <div>
+      <div class="kick" id="bdate">FRIDAY, 11 DECEMBER 2026</div>
+      <h1 id="bgreet">Morning, <b>team</b></h1>
+    </div>
+    <div class="clockbox">
+      <div class="k">WORKSHOP</div>
+      <div class="t"><span id="bclock">08:00</span><span class="pill" id="bstatus">open</span></div>
+    </div>
   </div>
 </div>
 <script>
